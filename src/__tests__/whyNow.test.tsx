@@ -1,11 +1,11 @@
 import { render, screen, within } from '@testing-library/react';
-import App from '../App';
+import SignalPage from '../pages/SignalPage';
 
 const section = () => screen.getByRole('region', { name: 'Why Now' });
 
 describe('Stage 4: Why Now', () => {
   beforeEach(() => {
-    render(<App />);
+    render(<SignalPage />);
   });
 
   it('follows The Problem Worth Solving as its own section', () => {

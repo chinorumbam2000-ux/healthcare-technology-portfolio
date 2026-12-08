@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import App from '../App';
+import SignalPage from '../pages/SignalPage';
 
 const reflection = () => screen.getByRole('region', { name: 'What I Learned' });
 const credits = () => screen.getByRole('region', { name: 'Credits' });
@@ -14,7 +14,7 @@ const PARAGRAPHS = [
 
 describe('Stage 10B: What I Learned & Credits', () => {
   beforeEach(() => {
-    render(<App />);
+    render(<SignalPage />);
   });
 
   it('follows About Me & This Project directly: What I Learned, then Credits, then Sources', () => {

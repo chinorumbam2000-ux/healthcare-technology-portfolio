@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import App from '../App';
+import SignalPage from '../pages/SignalPage';
 
 const section = () => screen.getByRole('region', { name: 'Business Impact & What’s Next' });
 const text = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
@@ -7,7 +7,7 @@ const rows = (el: Element) => [...el.querySelectorAll(':scope > div')].map((row)
 
 describe('Stage 9: Business Impact & What’s Next', () => {
   beforeEach(() => {
-    render(<App />);
+    render(<SignalPage />);
   });
 
   it('follows Responsible AI as its own section', () => {

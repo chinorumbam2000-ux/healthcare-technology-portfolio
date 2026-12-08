@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import App from '../App';
+import SignalPage from '../pages/SignalPage';
 
 const section = () => screen.getByRole('region', { name: 'Proof It Works' });
 const text = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
@@ -11,7 +11,7 @@ const LIMITS =
 
 describe('Stage 7: Proof It Works', () => {
   beforeEach(() => {
-    render(<App />);
+    render(<SignalPage />);
   });
 
   it('follows See Signal in Action as its own section', () => {

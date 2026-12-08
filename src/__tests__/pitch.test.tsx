@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
-import App from '../App';
+import SignalPage from '../pages/SignalPage';
 
 describe('Stage 2: The Pitch', () => {
   beforeEach(() => {
-    render(<App />);
+    render(<SignalPage />);
   });
 
   it('follows Try It Now, as its own section headed The Pitch', () => {

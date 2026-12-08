@@ -1,12 +1,12 @@
 import { render, screen, within } from '@testing-library/react';
-import App from '../App';
+import SignalPage from '../pages/SignalPage';
 
 const LIVE = 'https://chinorumbam2000-ux.github.io/signal-by-probesyq/';
 const SOURCE = 'https://github.com/chinorumbam2000-ux/signal-by-probesyq';
 
 describe('Stage 1: Try It Now', () => {
   beforeEach(() => {
-    render(<App />);
+    render(<SignalPage />);
   });
 
   it('leads with the project title, the program label and the supporting line, exactly', () => {
@@ -167,7 +167,7 @@ describe('Stage 1: Try It Now', () => {
     expect(screen.getAllByRole('main')).toHaveLength(1);
     const footer = screen.getByRole('contentinfo');
     expect(within(footer).getByText('© 2026 Munyaradzi Chinorumba. All rights reserved.')).toBeTruthy();
-    expect(within(footer).getByText('ProbeSyQ™ and Signal by ProbeSyQ™ are trademarks claimed by their owner.')).toBeTruthy();
+    expect(within(footer).getByText('ProbeSyQ™, Signal by ProbeSyQ™, and ResolveDesk by ProbeSyQ™ are trademarks claimed by their owner.')).toBeTruthy();
     expect(document.body.textContent).not.toContain('®');
   });
 });

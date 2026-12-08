@@ -1,12 +1,12 @@
 import { render, screen, within } from '@testing-library/react';
-import App from '../App';
+import SignalPage from '../pages/SignalPage';
 
 const section = () => screen.getByRole('region', { name: 'Responsible AI' });
 const text = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
 
 describe('Stage 8: Responsible AI', () => {
   beforeEach(() => {
-    render(<App />);
+    render(<SignalPage />);
   });
 
   it('follows Proof It Works as its own section', () => {

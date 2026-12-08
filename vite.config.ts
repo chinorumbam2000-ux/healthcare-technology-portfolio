@@ -10,6 +10,19 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
+  /*
+   * Three pages, each its own HTML file: the portfolio homepage, and one page
+   * per featured project. They share one stylesheet and the React chunk.
+   */
+  build: {
+    rollupOptions: {
+      input: {
+        home: 'index.html',
+        signal: 'signal/index.html',
+        resolvedesk: 'resolvedesk/index.html',
+      },
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',

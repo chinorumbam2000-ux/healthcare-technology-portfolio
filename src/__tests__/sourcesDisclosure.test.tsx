@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import App from '../App';
+import SignalPage from '../pages/SignalPage';
 
 const sources = () => screen.getByRole('region', { name: 'Sources' });
 const disclosure = () => screen.getByRole('region', { name: 'AI Use Disclosure' });
@@ -24,7 +24,7 @@ const REFERENCES = [
 
 describe('Stage 10C: Sources & AI Use Disclosure', () => {
   beforeEach(() => {
-    render(<App />);
+    render(<SignalPage />);
   });
 
   it('closes the page: Credits → Sources → AI Use Disclosure', () => {

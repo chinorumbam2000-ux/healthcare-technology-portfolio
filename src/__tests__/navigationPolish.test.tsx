@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import App from '../App';
+import SignalPage from '../pages/SignalPage';
 
 const text = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
 const page = () => (document.body.textContent ?? '').replace(/\s+/g, ' ');
@@ -18,7 +18,7 @@ const NAV = [
 
 describe('Final polish: section navigation and precision wording', () => {
   beforeEach(() => {
-    render(<App />);
+    render(<SignalPage />);
   });
 
   it('starts with a Skip to content link to the main region', () => {

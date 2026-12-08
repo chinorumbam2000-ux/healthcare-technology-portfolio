@@ -1,12 +1,12 @@
 import { render, screen, within } from '@testing-library/react';
-import App from '../App';
+import SignalPage from '../pages/SignalPage';
 
 const section = () => screen.getByRole('region', { name: 'See Signal in Action' });
 const player = () => within(section()).getByTitle('Signal by ProbeSyQ prototype walkthrough') as HTMLIFrameElement;
 
 describe('Stage 6: See Signal in Action', () => {
   beforeEach(() => {
-    render(<App />);
+    render(<SignalPage />);
   });
 
   it('follows How I Built Signal as its own section', () => {
