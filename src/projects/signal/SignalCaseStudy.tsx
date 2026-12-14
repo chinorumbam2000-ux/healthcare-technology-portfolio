@@ -11,10 +11,7 @@ import SourcesDisclosure from './SourcesDisclosure';
 import TryItNow from './TryItNow';
 import WhyNow from './WhyNow';
 
-/**
- * The Signal by ProbeSyQ capstone case study. Sections are added here, in
- * page order, one approved stage at a time.
- */
+/** The Signal by ProbeSyQ capstone case study, its sections in page order. */
 export default function SignalCaseStudy() {
   return (
     <>

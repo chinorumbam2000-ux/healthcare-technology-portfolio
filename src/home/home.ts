@@ -2,7 +2,8 @@
  * The portfolio homepage: who I am, what I focus on, and the featured
  * projects. The project copy comes from each project's own copy module.
  */
-import { ABOUT, DASHBOARD_SHOT, LIVE_APP_URL, SIGNAL, SOURCE_CODE_URL as SIGNAL_SOURCE_URL } from '../projects/signal/signal';
+import type { Action } from '../components/ActionButtons';
+import { ABOUT, LIVE_APP_URL, SIGNAL, SOURCE_CODE_URL as SIGNAL_SOURCE_URL } from '../projects/signal/signal';
 import {
   LIVE_DEMO_URL,
   RESOLVEDESK,
@@ -13,12 +14,12 @@ import type { PageId } from '../site';
 
 export const HOME = {
   eyebrow: 'Healthcare Technology Portfolio',
-  lede: 'I hold a Master of Science in Healthcare Technology (MSHT) and bring a background in Medical Laboratory Sciences. My work focuses on clinical information systems, EHR and LIS application support, healthcare interoperability, healthcare data and analytics, and healthcare AI.',
+  lede: 'I hold a Master of Science in Healthcare Technology (MSHT) and bring a background in Medical Laboratory Sciences. I build working healthcare technology projects that connect laboratory and clinical workflows with the systems that support them.',
   focus: {
     heading: 'Focus areas',
     items: [
       'EHR / LIS application analysis',
-      'Clinical applications',
+      'Clinical information systems',
       'Healthcare interoperability',
       'Healthcare data & analytics',
       'Troubleshooting & root cause',
@@ -30,7 +31,7 @@ export const HOME = {
 
 export const PROJECTS_INTRO = {
   heading: 'Featured projects',
-  text: 'Two working projects, each with a live synthetic-data demo and public source code. Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems that carry it are supported when something goes wrong.',
+  text: 'Two working projects, each with a live synthetic-data demo and public source code. Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems carrying that data are supported when something goes wrong.',
 } as const;
 
 export type ProjectCardContent = {
@@ -42,9 +43,8 @@ export type ProjectCardContent = {
   description: string;
   tagsHeading: string;
   tags: ReadonlyArray<string>;
-  primary: { label: string; href: string };
-  secondary: { label: string; href: string };
-  imageAlt: string;
+  primary: Action;
+  secondary: Action;
 };
 
 export const PROJECT_CARDS: ReadonlyArray<ProjectCardContent> = [
@@ -66,7 +66,6 @@ export const PROJECT_CARDS: ReadonlyArray<ProjectCardContent> = [
     ],
     primary: { label: SIGNAL.primaryCta, href: LIVE_APP_URL },
     secondary: { label: SIGNAL.secondaryCta, href: SIGNAL_SOURCE_URL },
-    imageAlt: DASHBOARD_SHOT.alt,
   },
   {
     page: 'resolvedesk',
@@ -79,7 +78,6 @@ export const PROJECT_CARDS: ReadonlyArray<ProjectCardContent> = [
     tags: RESOLVEDESK_CARD.tags,
     primary: { label: RESOLVEDESK.primaryCta, href: LIVE_DEMO_URL },
     secondary: { label: RESOLVEDESK.secondaryCta, href: RESOLVEDESK_SOURCE_URL },
-    imageAlt: 'ResolveDesk ticket INC-1001 in the live demo: CBC results not appearing in the EHR, tracked against the outbound ORU^R01 results interface.',
   },
 ];
 

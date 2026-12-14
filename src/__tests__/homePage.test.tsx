@@ -57,18 +57,29 @@ describe('Portfolio homepage', () => {
     expect(within(cards[1]).getByRole('link', { name: 'ResolveDesk by ProbeSyQ' }).getAttribute('href')).toBe('./resolvedesk/');
   });
 
-  it('uses the approved ResolveDesk card copy', () => {
+  it('keeps each card to what it is, what it demonstrates and where to explore it', () => {
     const card = screen.getAllByRole('article')[1];
     expect(text(card)).toContain('Healthcare Application Support & Issue Resolution Platform');
-    expect(text(card)).toContain(
-      'A working platform for EHR, LIS and clinical application support, built around realistic healthcare incidents. It takes an issue through triage, investigation and escalation to a documented root cause, validation and closure.',
-    );
+    expect(text(card)).toContain('A working full-stack platform for EHR, LIS and clinical application support');
+    // No workflow walk-through on the homepage.
+    expect(text(screen.getByRole('main'))).not.toMatch(/triage, investigation|root cause, validation and closure/i);
+    for (const c of screen.getAllByRole('article')) {
+      expect(within(c).getByRole('heading', { level: 4 }).textContent).toBe('Demonstrates');
+    }
+  });
+
+  it('introduces my background once, without repeating the focus list in the introduction', () => {
+    const intro = text(screen.getByRole('region', { name: 'Munyaradzi Chinorumba' }));
+    expect(intro.match(/Medical Laboratory Sciences/g)).toHaveLength(1);
+    expect(intro.match(/interoperability/gi)).toHaveLength(1);
+    expect(intro.match(/analytics/gi)).toHaveLength(1);
   });
 
   it('positions the two projects as complementary', () => {
     expect(text(screen.getByRole('region', { name: 'Featured projects' }))).toContain(
-      'Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems that carry it are supported when something goes wrong.',
+      'Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems carrying that data are supported when something goes wrong.',
     );
+    expect(document.body.textContent?.match(/what it reveals/g)).toHaveLength(1);
     expect(document.body.textContent).not.toMatch(/HIPAA compliant|production-ready|enterprise-grade|Epic-certified/i);
   });
 });

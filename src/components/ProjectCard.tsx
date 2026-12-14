@@ -1,6 +1,6 @@
 import type { ProjectCardContent } from '../home/home';
 import { pageHref } from '../site';
-import ExternalLink from './ExternalLink';
+import ActionButtons from './ActionButtons';
 
 /**
  * A featured project on the homepage: its screenshot, what it is and what it
@@ -37,14 +37,7 @@ export default function ProjectCard({ project, image }: { project: ProjectCardCo
             </li>
           ))}
         </ul>
-        <div className="try-it__actions project-card__actions">
-          <ExternalLink href={project.primary.href} className="button button--primary">
-            {project.primary.label}
-          </ExternalLink>
-          <ExternalLink href={project.secondary.href} className="button button--secondary">
-            {project.secondary.label}
-          </ExternalLink>
-        </div>
+        <ActionButtons primary={project.primary} secondary={project.secondary} className="project-card__actions" />
       </div>
     </article>
   );
