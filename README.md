@@ -43,7 +43,7 @@ from there.
 
 ## Development
 
-Requirements: Node.js 20 or later.
+Requirements: Node.js 24 LTS.
 
 ```bash
 npm install
