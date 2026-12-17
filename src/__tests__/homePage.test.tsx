@@ -60,7 +60,7 @@ describe('Portfolio homepage', () => {
   it('keeps each card to what it is, what it demonstrates and where to explore it', () => {
     const card = screen.getAllByRole('article')[1];
     expect(text(card)).toContain('Healthcare Application Support & Issue Resolution Platform');
-    expect(text(card)).toContain('A working full-stack platform for EHR, LIS and clinical application support');
+    expect(text(card)).toContain('full-stack healthcare application support platform for managing EHR, LIS, interface, and clinical system incidents');
     // No workflow walk-through on the homepage.
     expect(text(screen.getByRole('main'))).not.toMatch(/triage, investigation|root cause, validation and closure/i);
     for (const c of screen.getAllByRole('article')) {
