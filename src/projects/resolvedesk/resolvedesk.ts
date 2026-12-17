@@ -131,7 +131,7 @@ export const ARCHITECTURE = {
     'Optimistic concurrency protection',
     'Append-only audit history',
   ],
-  testing: 'Over 900 automated tests (752 unit tests and 172 PostgreSQL integration tests) in the repository.',
+  testing: 'Over 900 automated tests (775 unit tests and 172 PostgreSQL integration tests) in the repository.',
   tech: 'React · TypeScript · Fastify · PostgreSQL · REST API · RBAC · GitHub Pages',
 } as const;
 
