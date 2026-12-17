@@ -68,14 +68,14 @@ export const DEMONSTRATES = {
 } as const;
 
 /**
- * The support lifecycle, told through the guided incident's laboratory-result
- * scenario (INC-1001). INC-1001 had no escalation: that step points to
- * INC-1005 and INC-1008 instead.
+ * The support lifecycle, told through INC-1001, one of the demo's guided
+ * laboratory support simulations. INC-1001 had no escalation: that step points
+ * to the INC-1015 simulation instead.
  */
 export const INCIDENT = {
   heading: 'How ResolveDesk Handles a Healthcare Support Incident',
   lead: 'Example: a laboratory result not appearing in the EHR',
-  intro: 'Each step below is shown with the synthetic case the live demo’s guided incident follows (INC-1001).',
+  intro: 'Each step below is shown with a synthetic case from the live demo (INC-1001). It is one of ResolveDesk’s guided laboratory support simulations, which an Application Analyst works with the same investigation, escalation, resolution and validation actions as the rest of the application; others cover analyzer-to-LIS transmission failures, corrected-result propagation and critical-result alerting.',
   steps: [
     {
       title: 'Report',
@@ -95,7 +95,7 @@ export const INCIDENT = {
     {
       title: 'Escalate if Required',
       text: 'The issue may move to Interface, Infrastructure, Security, Database or Vendor Support while analyst ownership remains visible.',
-      example: 'INC-1001 did not need escalation. In the guided incident, INC-1005 is escalated to the Infrastructure Team and its investigation resumed, and INC-1008, waiting on the Interface Team, is the one you complete yourself.',
+      example: 'INC-1001 did not need escalation. In the INC-1015 simulation, hematology results held in the middleware after a vendor update are escalated to Vendor Support, who correct the middleware, while the analyst keeps the ticket and protects the results entered by hand during downtime.',
     },
     {
       title: 'Corrective Action',

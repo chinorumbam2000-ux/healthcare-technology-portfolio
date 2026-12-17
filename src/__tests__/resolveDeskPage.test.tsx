@@ -74,7 +74,7 @@ describe('ResolveDesk by ProbeSyQ project page', () => {
     expect(section.querySelectorAll(':scope p:not(.decision__line)')).toHaveLength(0);
   });
 
-  it('walks the seven-step lifecycle through INC-1001, with escalation shown in INC-1005 and INC-1008, not INC-1001', () => {
+  it('walks the seven-step lifecycle through INC-1001, with escalation shown in the INC-1015 simulation, not INC-1001', () => {
     const section = screen.getByRole('region', { name: INCIDENT });
     const steps = within(section).getAllByRole('heading', { level: 3 }).map(text);
     expect(steps).toEqual([
@@ -84,9 +84,10 @@ describe('ResolveDesk by ProbeSyQ project page', () => {
     const examples = [...section.querySelectorAll('.rd-step__example')].map(text);
     expect(examples).toHaveLength(7);
     expect(examples[3]).toContain('INC-1001 did not need escalation.');
-    expect(examples[3]).toContain('INC-1005');
-    expect(examples[3]).toContain('INC-1008');
+    expect(examples[3]).toContain('INC-1015');
+    expect(examples[3]).not.toMatch(/INC-1005|INC-1008|complete yourself/);
     expect(text(section)).toContain('(INC-1001)');
+    expect(text(section)).toContain('guided laboratory support simulations');
   });
 
   it('shows five screenshots in all, each with its purpose', () => {
