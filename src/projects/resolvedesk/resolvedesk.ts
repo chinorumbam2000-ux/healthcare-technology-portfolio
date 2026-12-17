@@ -167,8 +167,8 @@ export const SECTION_NAV = [
 export const HERO_SHOT = {
   width: 1440,
   height: 900,
-  alt: 'ResolveDesk ticket INC-1001, “CBC results not appearing in EHR”: High priority, Closed, in the Interface / HL7 category, tracked against the Outbound Results Interface (ORU^R01) for the Emergency Department, with the guided-incident walkthrough above it.',
-  caption: 'INC-1001 in the live demo: a CBC result missing from the EHR, with the guided-incident walkthrough. Synthetic data.',
+  alt: 'ResolveDesk ticket INC-1001, “CBC results not appearing in EHR”: High priority, Closed, in the Interface / HL7 category, tracked against the Outbound Results Interface (ORU^R01) for the Emergency Department, with an option below the analyst actions to work it as a guided incident.',
+  caption: 'INC-1001 in the live demo: a CBC result missing from the EHR, which can be worked as a guided incident. Synthetic data.',
 } as const;
 
 export const GALLERY = [
