@@ -1,15 +1,15 @@
 /**
  * H-Analyze by ProbeSyQ: every link and line of copy its project page and
  * homepage card show, in one place. The copy follows the H-Analyze
- * repository's README and recruiter case study (docs/recruiter-case-study.md).
+ * repository's README and case study (docs/recruiter-case-study.md).
  * Test counts are deliberately absent: they change with every build, and the
- * live demo's About & technical proof dialog shows the current ones.
+ * live application's About & technical proof dialog shows the current ones.
  */
 
-/** The public demo (GitHub Pages, static, open MIMIC demo aggregates only). */
+/** The live public application (GitHub Pages, static, open MIMIC-IV sample aggregates only). */
 export const LIVE_DEMO_URL = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/';
 
-/** Ask H-Analyze, inside the live demo. */
+/** Ask H-Analyze, inside the live application. */
 export const ASK_URL = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/#/ask';
 
 /** The source repository (public). */
@@ -24,14 +24,14 @@ export const HANALYZE = {
   subtitle: 'Healthcare Analytics Engineering & Decision Intelligence',
   description:
     'H-Analyze transforms real open healthcare data into tested analytical models, governed metrics, interactive BI and evidence-grounded analytics.',
-  primaryCta: 'Try Live Demo',
+  primaryCta: 'Open H-Analyze',
   secondaryCta: 'View Source Code',
 } as const;
 
 /** The homepage card: what it is, what it demonstrates, and its two actions. */
 export const HANALYZE_CARD = {
   label: 'Analytics engineering & BI',
-  meta: 'Analytics pipeline & dashboard · Open MIMIC demo data',
+  meta: 'Analytics application · MIMIC-IV open sample data',
   description:
     'H-Analyze turns healthcare operational data into tested analytical models, governed metrics, interactive BI and evidence-grounded analytics.',
   tags: [
@@ -69,7 +69,7 @@ export const HOW_IT_WORKS = {
   heading: 'How It Works',
   lead: 'One reproducible path from source files to every number on screen.',
   steps: [
-    { title: 'Source', text: 'Open MIMIC-IV and MIMIC-IV-ED demo files, downloaded from PhysioNet and verified against pinned checksums.' },
+    { title: 'Source', text: 'Open MIMIC-IV and MIMIC-IV-ED sample files, downloaded from PhysioNet and verified against pinned checksums.' },
     { title: 'DuckDB', text: 'An analytical database rebuilt from scratch on every build.' },
     { title: 'dbt', text: 'Tested transformations that type, link and flag every source row, with reconciliation from raw to staging.' },
     { title: 'Dimensional model', text: 'Facts for turnaround intervals, ED visits, lab specimens, results and workflow stages, with conformed dimensions.' },
@@ -78,31 +78,31 @@ export const HOW_IT_WORKS = {
     { title: 'Ask H-Analyze', text: 'Plain-English questions, answered from the same governed results.' },
   ],
   testing:
-    'dbt tests, Python tests, frontend unit tests and browser tests at four screen sizes run in GitHub Actions on every change, and the site deploys only when they pass. The live demo’s About & technical proof dialog shows the current counts.',
+    'dbt tests, Python tests, frontend unit tests and browser tests at four screen sizes run in GitHub Actions on every change, and the site deploys only when they pass. The live application’s About & technical proof dialog shows the current counts.',
   tech: 'Python · SQL · dbt · DuckDB · React · TypeScript · ECharts · GitHub Actions',
 } as const;
 
 export const SCREENS = {
   heading: 'Explore the Analytics',
-  intro: 'Captured from the live demo. Each view answers a specific operational question.',
+  intro: 'Captured from the live application. Each view answers a specific operational question.',
 } as const;
 
-/** Screenshots from the live demo (1440 px wide captures), each with the capability it shows. */
+/** Screenshots from the live application (1440 px wide captures), each with the capability it shows. */
 export const HERO_SHOT = {
   width: 1440,
   height: 900,
-  alt: 'The H-Analyze Executive Overview: ED visits, ED length of stay with a median of 350.5 minutes approaching its 360-minute demo target, lab specimens and lab collection to first result with a median of 66 minutes, labelled Open MIMIC demo · Illustrative sample.',
-  caption: 'Executive Overview: headline ED and laboratory turnaround times, each with its sample size and demo-target status. Open MIMIC demo data.',
+  alt: 'The H-Analyze Executive Overview: ED visits, ED length of stay with a median of 350.5 minutes approaching its 360-minute illustrative target, lab specimens and lab collection to first result with a median of 66 minutes, labelled MIMIC-IV Open Sample · Public Analytics.',
+  caption: 'Executive Overview: headline ED and laboratory turnaround times, each with its sample size and illustrative-target status. MIMIC-IV open sample data.',
 } as const;
 
 export const GALLERY = [
   {
     key: 'lab',
     title: 'Laboratory Performance',
-    purpose: 'Proves governed turnaround metrics sliced by priority, category, care unit, test and collection hour, with distributions and demo-target status.',
+    purpose: 'Proves governed turnaround metrics sliced by priority, category, care unit, test and collection hour, with distributions and illustrative-target status.',
     width: 1440,
     height: 1100,
-    alt: 'The Laboratory Performance page: key figures for specimens and time to first result, STAT and routine first and last result times against their demo targets, and demo-target status by priority.',
+    alt: 'The Laboratory Performance page: key figures for specimens and time to first result, STAT and routine first and last result times against their illustrative targets, and target status by priority.',
   },
   {
     key: 'bottlenecks',
@@ -129,8 +129,8 @@ export const QUALITY = {
     {
       title: 'Responsible public data',
       items: [
-        'Open MIMIC demo: the public build uses the open MIMIC-IV and MIMIC-IV-ED demo subsets (100 patients), downloaded from PhysioNet at build time.',
-        'Illustrative sample: every page is labelled “Open MIMIC demo · Illustrative sample”; results are not hospital-wide performance or a benchmark, and shifted dates mean no calendar trends.',
+        'MIMIC-IV open sample: the public analytics environment uses the openly accessible MIMIC-IV Clinical Database Demo and MIMIC-IV-ED Demo datasets (100 patients): real, de-identified records downloaded from PhysioNet at build time.',
+        'Public sample: every page is labelled “MIMIC-IV Open Sample · Public Analytics”; results describe this sample, not hospital-wide performance or a benchmark, targets are illustrative, and shifted dates mean no calendar trends.',
         'Aggregate data only: the browser receives aggregate tables, with no identifiers, timestamps or patient-level drill-down, confirmed by an independent scan of every build.',
         'Small-cell suppression: groups of 1 to 10 records are withheld, with any cell that would let a withheld value be worked out, and credentialed MIMIC data is never published.',
         'Not a clinical system: H-Analyze is operational analytics and gives no diagnosis, treatment or clinical advice.',
@@ -148,7 +148,7 @@ export const ASK = {
   shot: {
     width: 1440,
     height: 1000,
-    alt: 'Ask H-Analyze answering “How does lab TAT differ between STAT and ROUTINE?”: routine 79.0 minutes and STAT 59.0 minutes with bars and demo-target status, an interpretation and a limitation, beside an evidence panel listing metric key, sample size, filter and source query for each number.',
+    alt: 'Ask H-Analyze answering “How does lab TAT differ between STAT and ROUTINE?”: routine 79.0 minutes and STAT 59.0 minutes with bars and illustrative-target status, an interpretation and a limitation, beside an evidence panel listing metric key, sample size, filter and source query for each number.',
     caption: 'Ask H-Analyze compares STAT and routine turnaround, with the evidence behind each number shown alongside.',
   },
 } as const;
@@ -156,7 +156,7 @@ export const ASK = {
 /** The closing call to action (not a section-navigation item). */
 export const CLOSING = {
   heading: 'Explore H-Analyze',
-  primaryCta: 'Try Live Demo',
+  primaryCta: 'Open H-Analyze',
   secondaryCta: 'View GitHub',
   docsCta: 'Read the technical documentation',
 } as const;

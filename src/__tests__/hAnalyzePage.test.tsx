@@ -29,7 +29,7 @@ describe('H-Analyze by ProbeSyQ project page', () => {
       'H-Analyze transforms real open healthcare data into tested analytical models, governed metrics, interactive BI and evidence-grounded analytics.',
     );
     expect(within(hero).getAllByRole('link').map((a) => [text(a), a.getAttribute('href')])).toEqual([
-      ['Try Live Demo (opens in a new tab)', LIVE],
+      ['Open H-Analyze (opens in a new tab)', LIVE],
       ['View Source Code (opens in a new tab)', SOURCE],
     ]);
     const img = within(hero).getByRole('img');
@@ -111,10 +111,17 @@ describe('H-Analyze by ProbeSyQ project page', () => {
       within(within(section).getByRole('list', { name })).getAllByRole('listitem').map((i) => text(i).split(':')[0]);
     expect(labels('Data quality')).toEqual(['Reconciliation', 'Flagged and excluded data', 'Governed metrics']);
     expect(labels('Responsible public data')).toEqual([
-      'Open MIMIC demo', 'Illustrative sample', 'Aggregate data only', 'Small-cell suppression', 'Not a clinical system',
+      'MIMIC-IV open sample', 'Public sample', 'Aggregate data only', 'Small-cell suppression', 'Not a clinical system',
     ]);
     expect(page()).not.toMatch(/clinical decision support|clinical AI assistant|production-ready|HIPAA compliant|enterprise-grade/i);
     expect(page()).not.toMatch(/LLM|large language model|text-to-SQL/i);
+  });
+
+  it('presents H-Analyze as a live application: "demo" appears only in the official dataset titles', () => {
+    const withoutTitles = page().replace(/MIMIC-IV Clinical Database Demo|MIMIC-IV-ED Demo/g, '');
+    expect(withoutTitles).not.toMatch(/\bdemo\b/i);
+    expect(page()).toContain('MIMIC-IV Clinical Database Demo');
+    expect(page()).toContain('MIMIC-IV Open Sample · Public Analytics');
   });
 
   it('explains Ask H-Analyze as controlled intents, states that no SQL is generated, and links to it', () => {
@@ -127,11 +134,11 @@ describe('H-Analyze by ProbeSyQ project page', () => {
     expect(within(section).getAllByRole('img')).toHaveLength(1);
   });
 
-  it('closes with one call to action: Try Live Demo, View GitHub and the documentation, without a recommended path', () => {
+  it('closes with one call to action: Open H-Analyze, View GitHub and the documentation, without a recommended path', () => {
     const section = screen.getByRole('region', { name: 'Explore H-Analyze' });
     expect(section.querySelector('.rd-path')).toBeNull();
     expect(within(section).getAllByRole('link').map((a) => [text(a), a.getAttribute('href')])).toEqual([
-      ['Try Live Demo (opens in a new tab)', LIVE],
+      ['Open H-Analyze (opens in a new tab)', LIVE],
       ['View GitHub (opens in a new tab)', SOURCE],
       ['Read the technical documentation (opens in a new tab)', `${SOURCE}#documentation`],
     ]);

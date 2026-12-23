@@ -57,7 +57,7 @@ describe('Portfolio homepage', () => {
       ['View Source Code (opens in a new tab)', RD_SOURCE],
     ]);
     expect(external(cards[2]).map((a) => [text(a), a.getAttribute('href')])).toEqual([
-      ['Try Live Demo (opens in a new tab)', HA_LIVE],
+      ['Open H-Analyze (opens in a new tab)', HA_LIVE],
       ['View Source Code (opens in a new tab)', HA_SOURCE],
     ]);
     // The title is the way to each project's own page.

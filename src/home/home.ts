@@ -37,7 +37,7 @@ export const HOME = {
 
 export const PROJECTS_INTRO = {
   heading: 'Featured projects',
-  text: 'Three working projects, each with a live demo and public source code. Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems carrying that data are supported when something goes wrong; H-Analyze shows how operational data becomes governed, trustworthy analytics.',
+  text: 'Three working projects, each with a live application and public source code. Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems carrying that data are supported when something goes wrong; H-Analyze shows how operational data becomes governed, trustworthy analytics.',
 } as const;
 
 export type ProjectCardContent = {
