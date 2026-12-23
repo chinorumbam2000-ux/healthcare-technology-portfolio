@@ -10,18 +10,24 @@ import {
   RESOLVEDESK_CARD,
   SOURCE_CODE_URL as RESOLVEDESK_SOURCE_URL,
 } from '../projects/resolvedesk/resolvedesk';
+import {
+  HANALYZE,
+  HANALYZE_CARD,
+  LIVE_DEMO_URL as HANALYZE_LIVE_URL,
+  SOURCE_CODE_URL as HANALYZE_SOURCE_URL,
+} from '../projects/hanalyze/hanalyze';
 import type { PageId } from '../site';
 
 export const HOME = {
   eyebrow: 'Healthcare Technology Portfolio',
-  lede: 'I hold a Master of Science in Healthcare Technology (MSHT) and bring a background in Medical Laboratory Sciences. I build working healthcare technology projects that connect laboratory and clinical workflows with the systems that support them.',
+  lede: 'I hold a Master of Science in Healthcare Technology (MSHT) and bring a background in Medical Laboratory Sciences. I build working healthcare technology projects that connect laboratory and clinical workflows with the systems and data that support them.',
   focus: {
     heading: 'Focus areas',
     items: [
       'EHR / LIS application analysis',
       'Clinical information systems',
       'Healthcare interoperability',
-      'Healthcare data & analytics',
+      'Healthcare analytics engineering & BI',
       'Troubleshooting & root cause',
       'Healthcare AI',
     ],
@@ -31,7 +37,7 @@ export const HOME = {
 
 export const PROJECTS_INTRO = {
   heading: 'Featured projects',
-  text: 'Two working projects, each with a live synthetic-data demo and public source code. Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems carrying that data are supported when something goes wrong.',
+  text: 'Three working projects, each with a live demo and public source code. Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems carrying that data are supported when something goes wrong; H-Analyze shows how operational data becomes governed, trustworthy analytics.',
 } as const;
 
 export type ProjectCardContent = {
@@ -78,6 +84,18 @@ export const PROJECT_CARDS: ReadonlyArray<ProjectCardContent> = [
     tags: RESOLVEDESK_CARD.tags,
     primary: { label: RESOLVEDESK.primaryCta, href: LIVE_DEMO_URL },
     secondary: { label: RESOLVEDESK.secondaryCta, href: RESOLVEDESK_SOURCE_URL },
+  },
+  {
+    page: 'h-analyze',
+    label: HANALYZE_CARD.label,
+    title: HANALYZE.title,
+    subtitle: HANALYZE.subtitle,
+    meta: HANALYZE_CARD.meta,
+    description: HANALYZE_CARD.description,
+    tagsHeading: 'Demonstrates',
+    tags: HANALYZE_CARD.tags,
+    primary: { label: HANALYZE.primaryCta, href: HANALYZE_LIVE_URL },
+    secondary: { label: HANALYZE.secondaryCta, href: HANALYZE_SOURCE_URL },
   },
 ];
 

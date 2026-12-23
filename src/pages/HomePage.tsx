@@ -1,6 +1,8 @@
 import PageShell from '../components/PageShell';
 import ProjectCard from '../components/ProjectCard';
 import { HOME, PROJECTS_INTRO, PROJECT_CARDS } from '../home/home';
+import { HERO_SHOT as HANALYZE_SHOT } from '../projects/hanalyze/hanalyze';
+import hAnalyzeShot from '../projects/hanalyze/screenshots/overview.webp';
 import { HERO_SHOT } from '../projects/resolvedesk/resolvedesk';
 import resolveDeskShot from '../projects/resolvedesk/screenshots/04-ticket-detail-ehr-lis.png';
 import { DASHBOARD_SHOT } from '../projects/signal/signal';
@@ -10,9 +12,10 @@ import { OWNER_NAME } from '../site';
 const CARD_IMAGES = {
   signal: { src: signalShot, width: DASHBOARD_SHOT.width, height: DASHBOARD_SHOT.height },
   resolvedesk: { src: resolveDeskShot, width: HERO_SHOT.width, height: HERO_SHOT.height },
+  'h-analyze': { src: hAnalyzeShot, width: HANALYZE_SHOT.width, height: HANALYZE_SHOT.height },
 } as const;
 
-/** The portfolio homepage: an introduction, then the featured projects side by side. */
+/** The portfolio homepage: an introduction, then the three featured projects. */
 export default function HomePage() {
   return (
     <PageShell page="home">

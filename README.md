@@ -1,6 +1,6 @@
 # Healthcare Technology Portfolio
 
-Munyaradzi Chinorumba's healthcare technology portfolio, featuring two ProbeSyQ projects. It is a static site
+Munyaradzi Chinorumba's healthcare technology portfolio, featuring three ProbeSyQ projects. It is a static site
 published on GitHub Pages.
 
 **Live site:** https://chinorumbam2000-ux.github.io/healthcare-technology-portfolio/
@@ -9,37 +9,41 @@ published on GitHub Pages.
 
 | Page | Path | Content |
 | --- | --- | --- |
-| Homepage | `/` | Introduction, focus areas, target roles, and the two featured projects side by side |
+| Homepage | `/` | Introduction, focus areas, target roles, and the three featured projects |
 | Signal | `/signal/` | **Signal by ProbeSyQ — Outbreak Intelligence**, the MS Healthcare Technology capstone case study |
 | ResolveDesk | `/resolvedesk/` | **ResolveDesk by ProbeSyQ — Healthcare Application Support & Issue Resolution Platform** |
+| H-Analyze | `/h-analyze/` | **H-Analyze by ProbeSyQ — Healthcare Analytics Engineering & Decision Intelligence** |
 
 Links to the site's older single-page Signal anchors (such as `#pitch-title`) are forwarded to the matching
 section of `/signal/`.
 
 Each application lives in its own repository; this site links to their live demos and source:
-[signal-by-probesyq](https://github.com/chinorumbam2000-ux/signal-by-probesyq) and
-[resolvedesk-by-probesyq](https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq). The ResolveDesk
+[signal-by-probesyq](https://github.com/chinorumbam2000-ux/signal-by-probesyq),
+[resolvedesk-by-probesyq](https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq) and
+[h-analyze-by-probesyq](https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq). The ResolveDesk
 screenshots are copies of those in the ResolveDesk repository (`docs/screenshots/`), captured from its public
-demo.
+demo. The H-Analyze screenshots are WebP crops of the H-Analyze repository's `docs/screenshots/`, captured from
+its live demo.
 
 ```text
-index.html, signal/index.html, resolvedesk/index.html   one HTML entry per page
+index.html, signal/, resolvedesk/, h-analyze/   one HTML entry per page (index.html in each)
 src/
   entries/      one per page; render.tsx mounts a page with the shared styles
-  pages/        HomePage, SignalPage, ResolveDeskPage
+  pages/        HomePage, SignalPage, ResolveDeskPage, HAnalyzePage
   components/   shared by every page: PageShell, SiteHeader, SectionNav, SiteFooter,
                 ProjectCard, ActionButtons, Screenshot, ExternalLink
   home/         homepage copy and project cards
   projects/
     signal/       the Signal case study: its copy (signal.ts) and sections
     resolvedesk/  the ResolveDesk page: its copy (resolvedesk.ts), sections and screenshots
+    hanalyze/     the H-Analyze page: its copy (hanalyze.ts), sections and screenshots
   site.ts       site-wide identity, page links and the project switcher
   styles.css    design tokens and styles
   __tests__/    page and section tests
 ```
 
-Each project's links and copy live in its own module (`signal.ts`, `resolvedesk.ts`); pages and cards read
-from there.
+Each project's links and copy live in its own module (`signal.ts`, `resolvedesk.ts`, `hanalyze.ts`); pages and
+cards read from there.
 
 ## Development
 

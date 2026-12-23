@@ -11,7 +11,7 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   /*
-   * Three pages, each its own HTML file: the portfolio homepage, and one page
+   * Four pages, each its own HTML file: the portfolio homepage, and one page
    * per featured project. They share one stylesheet and the React chunk.
    */
   build: {
@@ -20,6 +20,7 @@ export default defineConfig({
         home: 'index.html',
         signal: 'signal/index.html',
         resolvedesk: 'resolvedesk/index.html',
+        hanalyze: 'h-analyze/index.html',
       },
     },
   },

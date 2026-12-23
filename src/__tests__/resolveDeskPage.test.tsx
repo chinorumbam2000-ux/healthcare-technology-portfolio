@@ -46,6 +46,7 @@ describe('ResolveDesk by ProbeSyQ project page', () => {
     expect(projects.map((a) => [text(a), a.getAttribute('href'), a.getAttribute('aria-current')])).toEqual([
       ['Signal', '../signal/', null],
       ['ResolveDesk', '../resolvedesk/', 'page'],
+      ['H-Analyze', '../h-analyze/', null],
     ]);
   });
 

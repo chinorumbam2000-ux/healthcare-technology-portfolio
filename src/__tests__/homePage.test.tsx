@@ -7,6 +7,8 @@ const SIGNAL_LIVE = 'https://chinorumbam2000-ux.github.io/signal-by-probesyq/';
 const SIGNAL_SOURCE = 'https://github.com/chinorumbam2000-ux/signal-by-probesyq';
 const RD_LIVE = 'https://chinorumbam2000-ux.github.io/resolvedesk-by-probesyq/';
 const RD_SOURCE = 'https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq';
+const HA_LIVE = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/';
+const HA_SOURCE = 'https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq';
 
 describe('Portfolio homepage', () => {
   beforeEach(() => {
@@ -24,7 +26,7 @@ describe('Portfolio homepage', () => {
     expect(within(screen.getByRole('list', { name: 'Focus areas' })).getAllByRole('listitem').map(text)).toContain('EHR / LIS application analysis');
   });
 
-  it('marks the homepage as current in the header and links to both project pages', () => {
+  it('marks the homepage as current in the header and links to all three project pages', () => {
     const banner = screen.getByRole('banner');
     const home = within(banner).getByRole('link', { name: 'Munyaradzi Chinorumba' });
     expect(home.getAttribute('href')).toBe('./');
@@ -33,14 +35,16 @@ describe('Portfolio homepage', () => {
     expect(projects.map((a) => [text(a), a.getAttribute('href'), a.getAttribute('aria-current')])).toEqual([
       ['Signal', './signal/', null],
       ['ResolveDesk', './resolvedesk/', null],
+      ['H-Analyze', './h-analyze/', null],
     ]);
   });
 
-  it('features Signal and ResolveDesk side by side, Signal first, each with exactly two actions', () => {
+  it('features Signal, ResolveDesk and H-Analyze in that order, each with exactly two actions', () => {
     const cards = screen.getAllByRole('article');
     expect(cards.map((c) => text(within(c).getByRole('heading', { level: 3 })))).toEqual([
       'Signal by ProbeSyQ',
       'ResolveDesk by ProbeSyQ',
+      'H-Analyze by ProbeSyQ',
     ]);
     const external = (card: HTMLElement) =>
       within(card).getAllByRole('link').filter((a) => a.getAttribute('target') === '_blank');
@@ -52,9 +56,26 @@ describe('Portfolio homepage', () => {
       ['Try Live Demo (opens in a new tab)', RD_LIVE],
       ['View Source Code (opens in a new tab)', RD_SOURCE],
     ]);
+    expect(external(cards[2]).map((a) => [text(a), a.getAttribute('href')])).toEqual([
+      ['Try Live Demo (opens in a new tab)', HA_LIVE],
+      ['View Source Code (opens in a new tab)', HA_SOURCE],
+    ]);
     // The title is the way to each project's own page.
     expect(within(cards[0]).getByRole('link', { name: 'Signal by ProbeSyQ' }).getAttribute('href')).toBe('./signal/');
     expect(within(cards[1]).getByRole('link', { name: 'ResolveDesk by ProbeSyQ' }).getAttribute('href')).toBe('./resolvedesk/');
+    expect(within(cards[2]).getByRole('link', { name: 'H-Analyze by ProbeSyQ' }).getAttribute('href')).toBe('./h-analyze/');
+  });
+
+  it('presents H-Analyze as its own analytics-engineering project, with a screenshot', () => {
+    const card = screen.getAllByRole('article')[2];
+    expect(text(card)).toContain('Healthcare Analytics Engineering & Decision Intelligence');
+    expect(text(card)).toContain('H-Analyze by ProbeSyQ is a healthcare analytics engineering and decision-intelligence platform');
+    expect(within(card).getByRole('list').children.length).toBeGreaterThanOrEqual(5);
+    const img = card.querySelector('img')!;
+    expect(img.getAttribute('src')).toMatch(/overview.*\.webp$/);
+    expect([img.getAttribute('width'), img.getAttribute('height')]).toEqual(['1440', '900']);
+    // Not framed as a clinical tool, nor as part of another project.
+    expect(text(card)).not.toMatch(/clinical decision support|diagnos|Signal|ResolveDesk/i);
   });
 
   it('keeps each card to what it is, what it demonstrates and where to explore it', () => {
@@ -75,10 +96,11 @@ describe('Portfolio homepage', () => {
     expect(intro.match(/analytics/gi)).toHaveLength(1);
   });
 
-  it('positions the two projects as complementary', () => {
+  it('positions the three projects as complementary, once', () => {
     expect(text(screen.getByRole('region', { name: 'Featured projects' }))).toContain(
-      'Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems carrying that data are supported when something goes wrong.',
+      'Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems carrying that data are supported when something goes wrong; H-Analyze shows how operational data becomes governed, trustworthy analytics.',
     );
+    expect(document.body.textContent?.match(/trustworthy analytics/g)).toHaveLength(1);
     expect(document.body.textContent?.match(/what it reveals/g)).toHaveLength(1);
     expect(document.body.textContent).not.toMatch(/HIPAA compliant|production-ready|enterprise-grade|Epic-certified/i);
   });
@@ -87,7 +109,8 @@ describe('Portfolio homepage', () => {
 describe('Footer on every page', () => {
   it('claims the three trademarks, with ™ only', async () => {
     const { default: ResolveDeskPage } = await import('../pages/ResolveDeskPage');
-    for (const Page of [HomePage, ResolveDeskPage]) {
+    const { default: HAnalyzePage } = await import('../pages/HAnalyzePage');
+    for (const Page of [HomePage, ResolveDeskPage, HAnalyzePage]) {
       const { unmount } = render(<Page />);
       expect(within(screen.getByRole('contentinfo')).getByText(
         'ProbeSyQ™, Signal by ProbeSyQ™, and ResolveDesk by ProbeSyQ™ are trademarks claimed by their owner.',

@@ -6,10 +6,10 @@ export const TRADEMARK = 'ProbeSyQ™, Signal by ProbeSyQ™, and ResolveDesk by
 
 /**
  * The portfolio's pages. Each is its own HTML file (index.html, signal/,
- * resolvedesk/), so links between them are relative to the current page:
+ * resolvedesk/, h-analyze/), so links between them are relative to the current page:
  * the build uses relative asset URLs and works from any GitHub Pages path.
  */
-export type PageId = 'home' | 'signal' | 'resolvedesk';
+export type PageId = 'home' | 'signal' | 'resolvedesk' | 'h-analyze';
 
 export function pageHref(from: PageId, to: PageId): string {
   const root = from === 'home' ? './' : '../';
@@ -20,4 +20,5 @@ export function pageHref(from: PageId, to: PageId): string {
 export const PROJECT_LINKS: ReadonlyArray<{ page: Exclude<PageId, 'home'>; label: string }> = [
   { page: 'signal', label: 'Signal' },
   { page: 'resolvedesk', label: 'ResolveDesk' },
+  { page: 'h-analyze', label: 'H-Analyze' },
 ];
