@@ -64,6 +64,10 @@ export const DEMONSTRATES = {
       title: 'Grounded Analytical Interaction',
       text: 'Ask H-Analyze answers plain-English questions from the same governed metrics, with the evidence behind every number it states.',
     },
+    {
+      title: 'Verified Analytics & Executive Interpretation',
+      text: 'An independent reference implementation re-checks every calculation in both analytics engines on every build, and rule-based interpretations turn each chart into a board-ready finding with its evidence, without a language model.',
+    },
   ],
 } as const;
 

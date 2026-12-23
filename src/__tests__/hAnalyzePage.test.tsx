@@ -65,13 +65,14 @@ describe('H-Analyze by ProbeSyQ project page', () => {
     expect(screen.getAllByRole('heading', { level: 2 }).map(text)).toEqual([...NAV.map(([, heading]) => heading), 'Explore H-Analyze']);
   });
 
-  it('lists four capabilities H-Analyze demonstrates', () => {
+  it('lists five capabilities H-Analyze demonstrates', () => {
     const section = screen.getByRole('region', { name: 'What H-Analyze Demonstrates' });
     expect(within(section).getAllByRole('heading', { level: 3 }).map(text)).toEqual([
       'Analytics Engineering',
       'Governed Healthcare BI',
       'Data Quality & Governance',
       'Grounded Analytical Interaction',
+      'Verified Analytics & Executive Interpretation',
     ]);
   });
 
