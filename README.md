@@ -74,4 +74,4 @@ Pages path without configuration.
 
 © 2026 Munyaradzi Chinorumba. All rights reserved.
 
-ProbeSyQ™, Signal by ProbeSyQ™, and ResolveDesk by ProbeSyQ™ are trademarks claimed by their owner.
+ProbeSyQ™, Signal by ProbeSyQ™, ResolveDesk by ProbeSyQ™, and H-Analyze by ProbeSyQ™ are trademarks claimed by their owner.

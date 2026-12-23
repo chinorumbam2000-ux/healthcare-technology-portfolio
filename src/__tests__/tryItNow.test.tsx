@@ -167,7 +167,7 @@ describe('Stage 1: Try It Now', () => {
     expect(screen.getAllByRole('main')).toHaveLength(1);
     const footer = screen.getByRole('contentinfo');
     expect(within(footer).getByText('© 2026 Munyaradzi Chinorumba. All rights reserved.')).toBeTruthy();
-    expect(within(footer).getByText('ProbeSyQ™, Signal by ProbeSyQ™, and ResolveDesk by ProbeSyQ™ are trademarks claimed by their owner.')).toBeTruthy();
+    expect(within(footer).getByText('ProbeSyQ™, Signal by ProbeSyQ™, ResolveDesk by ProbeSyQ™, and H-Analyze by ProbeSyQ™ are trademarks claimed by their owner.')).toBeTruthy();
     expect(document.body.textContent).not.toContain('®');
   });
 });

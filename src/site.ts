@@ -2,7 +2,7 @@
 export const OWNER_NAME = 'Munyaradzi Chinorumba';
 export const SITE_LABEL = 'Healthcare Technology Portfolio';
 export const COPYRIGHT = '© 2026 Munyaradzi Chinorumba. All rights reserved.';
-export const TRADEMARK = 'ProbeSyQ™, Signal by ProbeSyQ™, and ResolveDesk by ProbeSyQ™ are trademarks claimed by their owner.';
+export const TRADEMARK = 'ProbeSyQ™, Signal by ProbeSyQ™, ResolveDesk by ProbeSyQ™, and H-Analyze by ProbeSyQ™ are trademarks claimed by their owner.';
 
 /**
  * The portfolio's pages. Each is its own HTML file (index.html, signal/,

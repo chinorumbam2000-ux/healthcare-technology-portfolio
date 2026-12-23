@@ -22,7 +22,7 @@ describe('Portfolio homepage', () => {
     expect(screen.queryByRole('navigation', { name: 'Sections' })).toBeNull();
     expect(text(screen.getByRole('main'))).toContain('Medical Laboratory Sciences');
     const roles = within(screen.getByRole('list', { name: 'Target roles' })).getAllByRole('listitem').map(text);
-    expect(roles).toEqual(['Healthcare Technology Analyst', 'Clinical Informatics Analyst', 'EHR / LIS Analyst', 'Healthcare Data Analyst']);
+    expect(roles).toEqual(['LIS / EHR Analyst', 'Clinical Informatics Analyst', 'Healthcare Data Analyst', 'Analytics Engineer']);
     expect(within(screen.getByRole('list', { name: 'Focus areas' })).getAllByRole('listitem').map(text)).toContain('EHR / LIS application analysis');
   });
 
@@ -90,7 +90,10 @@ describe('Portfolio homepage', () => {
   });
 
   it('introduces my background once, without repeating the focus list in the introduction', () => {
-    const intro = text(screen.getByRole('region', { name: 'Munyaradzi Chinorumba' }));
+    // The introduction and focus list, without the job titles (the role "Analytics Engineer" is not a repeat).
+    const region = screen.getByRole('region', { name: 'Munyaradzi Chinorumba' }).cloneNode(true) as HTMLElement;
+    region.querySelector('[aria-labelledby="home-roles-title"]')?.remove();
+    const intro = text(region);
     expect(intro.match(/Medical Laboratory Sciences/g)).toHaveLength(1);
     expect(intro.match(/interoperability/gi)).toHaveLength(1);
     expect(intro.match(/analytics/gi)).toHaveLength(1);
@@ -107,13 +110,13 @@ describe('Portfolio homepage', () => {
 });
 
 describe('Footer on every page', () => {
-  it('claims the three trademarks, with ™ only', async () => {
+  it('claims the four trademarks, with ™ only', async () => {
     const { default: ResolveDeskPage } = await import('../pages/ResolveDeskPage');
     const { default: HAnalyzePage } = await import('../pages/HAnalyzePage');
     for (const Page of [HomePage, ResolveDeskPage, HAnalyzePage]) {
       const { unmount } = render(<Page />);
       expect(within(screen.getByRole('contentinfo')).getByText(
-        'ProbeSyQ™, Signal by ProbeSyQ™, and ResolveDesk by ProbeSyQ™ are trademarks claimed by their owner.',
+        'ProbeSyQ™, Signal by ProbeSyQ™, ResolveDesk by ProbeSyQ™, and H-Analyze by ProbeSyQ™ are trademarks claimed by their owner.',
       )).toBeTruthy();
       expect(document.body.textContent).not.toContain('®');
       unmount();

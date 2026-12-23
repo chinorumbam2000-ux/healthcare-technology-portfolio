@@ -35,10 +35,10 @@ describe('Stage 10A: About Me & This Project', () => {
     const roles = within(section()).getByRole('list', { name: 'Target roles' });
     expect(roles.tagName).toBe('UL');
     expect([...roles.querySelectorAll('li')].map(text)).toEqual([
-      'Healthcare Technology Analyst',
+      'LIS / EHR Analyst',
       'Clinical Informatics Analyst',
-      'EHR / LIS Analyst',
       'Healthcare Data Analyst',
+      'Analytics Engineer',
     ]);
   });
 

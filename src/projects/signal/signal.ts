@@ -527,7 +527,7 @@ export const ABOUT = {
     'Munyaradzi Chinorumba is a Master of Science in Healthcare Technology (MSHT) degree holder with a background in Medical Laboratory Sciences and a growing focus on clinical information systems, data interoperability, analytics, and healthcare AI. Signal by ProbeSyQ reflects that intersection by combining laboratory knowledge with healthcare technology, public-health surveillance, software development, and standards-based interoperability.',
   roles: {
     heading: 'Target roles',
-    items: ['Healthcare Technology Analyst', 'Clinical Informatics Analyst', 'EHR / LIS Analyst', 'Healthcare Data Analyst'],
+    items: ['LIS / EHR Analyst', 'Clinical Informatics Analyst', 'Healthcare Data Analyst', 'Analytics Engineer'],
   },
   skills: {
     heading: 'Skills this project demonstrates',
