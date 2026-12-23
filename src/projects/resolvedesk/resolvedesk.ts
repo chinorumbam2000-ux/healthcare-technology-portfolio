@@ -26,14 +26,12 @@ export const RESOLVEDESK_CARD = {
   label: 'Clinical application support',
   meta: 'Full-stack application · Synthetic data',
   description:
-    'ResolveDesk by ProbeSyQ is a full-stack healthcare application support platform for managing EHR, LIS, interface, and clinical system incidents from initial disruption through investigation, escalation, resolution, validation, and workflow recovery.',
+    'ResolveDesk is a full-stack healthcare application support platform for managing EHR, LIS, interface, and clinical system incidents through to workflow recovery.',
   tags: [
     'EHR / LIS application support',
-    'Healthcare IT operations',
     'Troubleshooting & escalation',
     'Root cause & validation',
-    'Support workflow design',
-    'Access control & system operations',
+    'Healthcare IT operations',
   ],
 } as const;
 

@@ -61,13 +61,12 @@ export const PROJECT_CARDS: ReadonlyArray<ProjectCardContent> = [
     subtitle: 'Outbreak Intelligence',
     meta: `${SIGNAL.programLabel} · Synthetic data`,
     description:
-      'A vendor-agnostic outbreak intelligence sidecar, designed to sit alongside existing laboratory and EHR systems and use standards-based interoperability, including HL7 v2 and FHIR, to help healthcare and public-health teams make better use of routine laboratory data for earlier disease surveillance.',
+      'Signal is a vendor-agnostic outbreak intelligence sidecar that uses HL7 v2 and FHIR to turn routine laboratory data into earlier disease surveillance.',
     tagsHeading: 'Demonstrates',
     tags: [
-      'Healthcare interoperability',
+      'Healthcare interoperability — HL7 v2 / FHIR',
       'Outbreak intelligence',
       'Public-health analytics',
-      'Standards-based exchange (HL7 v2, FHIR)',
       'Health-data product thinking',
     ],
     primary: { label: SIGNAL.primaryCta, href: LIVE_APP_URL },

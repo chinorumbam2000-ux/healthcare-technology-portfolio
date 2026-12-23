@@ -3,7 +3,7 @@
  * homepage card show, in one place. The copy follows the H-Analyze
  * repository's README and recruiter case study (docs/recruiter-case-study.md).
  * Test counts are deliberately absent: they change with every build, and the
- * live demo's Technical proof panel shows the current ones.
+ * live demo's About & technical proof dialog shows the current ones.
  */
 
 /** The public demo (GitHub Pages, static, open MIMIC demo aggregates only). */
@@ -23,7 +23,7 @@ export const HANALYZE = {
   title: 'H-Analyze by ProbeSyQ',
   subtitle: 'Healthcare Analytics Engineering & Decision Intelligence',
   description:
-    'H-Analyze demonstrates healthcare analytics engineering, business intelligence and governed natural-language analytics using real open healthcare data. It turns emergency department and laboratory records into tested models, governed metrics and disclosure-safe interactive analytics.',
+    'H-Analyze transforms real open healthcare data into tested analytical models, governed metrics, interactive BI and evidence-grounded analytics.',
   primaryCta: 'Try Live Demo',
   secondaryCta: 'View Source Code',
 } as const;
@@ -33,14 +33,12 @@ export const HANALYZE_CARD = {
   label: 'Analytics engineering & BI',
   meta: 'Analytics pipeline & dashboard · Open MIMIC demo data',
   description:
-    'H-Analyze by ProbeSyQ is a healthcare analytics engineering and decision-intelligence platform that transforms operational healthcare data through tested analytical models and governed metrics into interactive dashboards and evidence-grounded analytics.',
+    'H-Analyze turns healthcare operational data into tested analytical models, governed metrics, interactive BI and evidence-grounded analytics.',
   tags: [
-    'Analytics engineering (dbt, DuckDB)',
+    'Analytics engineering — dbt / DuckDB',
     'Dimensional modeling',
-    'Governed metrics',
-    'BI & dashboard design',
-    'Healthcare data quality',
-    'Natural-language analytics',
+    'Governed healthcare BI',
+    'Data quality & grounded analytics',
   ],
 } as const;
 
@@ -48,35 +46,27 @@ export const DEMONSTRATES = {
   heading: 'What H-Analyze Demonstrates',
   items: [
     {
-      title: 'Analytics engineering with SQL & dbt',
-      text: 'A reproducible pipeline from checksum-verified source files to a layered dbt project: staging, linkage, a shared event model, then facts and conformed dimensions.',
+      title: 'Analytics Engineering',
+      text: 'A reproducible pipeline from checksum-verified source files through a tested dbt project into a dimensional model of facts and conformed dimensions.',
     },
     {
-      title: 'Governed metrics',
-      text: 'Every metric, dimension, target and exclusion is defined once in a registry and served identically to the dashboard and to Ask H-Analyze.',
+      title: 'Governed Healthcare BI',
+      text: 'Every metric, dimension and target is defined once in a registry, then presented in five dashboard pages where each chart answers one stated question.',
     },
     {
-      title: 'BI & dashboard design',
-      text: 'Five dashboard pages where each chart answers one stated question, with cross-filtering, table views and responsive layouts.',
+      title: 'Data Quality & Governance',
+      text: 'Real source issues are flagged, excluded with a reason or reconciled, and shown openly rather than quietly cleaned away.',
     },
     {
-      title: 'Healthcare data quality',
-      text: 'Real source issues are found, flagged and reconciled, then shown openly in the dashboard rather than quietly cleaned away.',
-    },
-    {
-      title: 'Natural-language analytics',
-      text: 'Ask H-Analyze answers plain-English questions from governed metrics, with the evidence for every number it states.',
-    },
-    {
-      title: 'Responsible public-data handling',
-      text: 'Aggregates only, small groups withheld under an audited policy, and credentialed data never published.',
+      title: 'Grounded Analytical Interaction',
+      text: 'Ask H-Analyze answers plain-English questions from the same governed metrics, with the evidence behind every number it states.',
     },
   ],
 } as const;
 
-/** The pipeline, from source data to Ask H-Analyze. */
-export const PIPELINE = {
-  heading: 'From Healthcare Data to Decision Intelligence',
+/** One flow from source data to Ask H-Analyze, with the stack shown once. */
+export const HOW_IT_WORKS = {
+  heading: 'How It Works',
   lead: 'One reproducible path from source files to every number on screen.',
   steps: [
     { title: 'Source', text: 'Open MIMIC-IV and MIMIC-IV-ED demo files, downloaded from PhysioNet and verified against pinned checksums.' },
@@ -87,6 +77,9 @@ export const PIPELINE = {
     { title: 'Dashboard', text: 'Disclosure-safe data products, presented in five interactive BI pages.' },
     { title: 'Ask H-Analyze', text: 'Plain-English questions, answered from the same governed results.' },
   ],
+  testing:
+    'dbt tests, Python tests, frontend unit tests and browser tests at four screen sizes run in GitHub Actions on every change, and the site deploys only when they pass. The live demo’s About & technical proof dialog shows the current counts.',
+  tech: 'Python · SQL · dbt · DuckDB · React · TypeScript · ECharts · GitHub Actions',
 } as const;
 
 export const SCREENS = {
@@ -106,7 +99,7 @@ export const GALLERY = [
   {
     key: 'lab',
     title: 'Laboratory Performance',
-    purpose: 'Compares governed turnaround-time metrics across priority, care unit, test and collection hour, using distributions, heatmaps and demo-target status.',
+    purpose: 'Proves governed turnaround metrics sliced by priority, category, care unit, test and collection hour, with distributions and demo-target status.',
     width: 1440,
     height: 1100,
     alt: 'The Laboratory Performance page: key figures for specimens and time to first result, STAT and routine first and last result times against their demo targets, and demo-target status by priority.',
@@ -114,7 +107,7 @@ export const GALLERY = [
   {
     key: 'bottlenecks',
     title: 'Workflow Bottlenecks',
-    purpose: 'Shows where measurable ED and laboratory time accumulates, using stage means that add up to the whole pathway.',
+    purpose: 'Proves a valid stage decomposition: stage means that add up to the whole ED and lab pathway, shown with their complete-path counts.',
     width: 1440,
     height: 1100,
     alt: 'The Workflow Bottlenecks page: the admitted ED pathway split 81.1% before admission and 18.9% after, and the lab pathway split 70.7% waiting for the first result and 29.3% from first to last result.',
@@ -122,33 +115,32 @@ export const GALLERY = [
 ] as const;
 
 export const QUALITY = {
-  heading: 'Data Quality & Governance',
-  lead: 'H-Analyze does not silently clean inconvenient records.',
-  items: [
-    'Reconciliation: every source row is traced from raw to staging (112,440 rows, none lost), and every measure balances population against eligible and excluded records.',
-    'Flagged and excluded data: real issues, such as admission ids that do not match the ED disposition, are flagged or excluded under governed rules and counted by reason.',
-    'Small-cell suppression: groups of 1 to 10 records are withheld, together with any cell that would let a withheld value be worked out, and an audit proves it.',
-    'Governed metrics: one registry defines every metric, dimension and target, so the dashboard and Ask H-Analyze always agree.',
-    'No raw patient data in the browser: the public site receives aggregate tables only, confirmed by an independent scan of every build.',
-  ],
-} as const;
-
-export const ARCHITECTURE = {
-  heading: 'Technical Architecture',
-  lead: 'A reproducible analytics pipeline behind a static, public front end.',
+  heading: 'Data Quality & Responsible Use',
+  lead: 'H-Analyze does not silently clean inconvenient records, and publishes aggregates only.',
   groups: [
-    { title: 'Analytics engineering', items: ['dbt', 'DuckDB', 'Dimensional modeling', 'Governed metrics', 'CI & testing'] },
-    { title: 'Frontend & BI', items: ['React', 'TypeScript', 'ECharts', 'Responsive interactive dashboards'] },
-    { title: 'Governance', items: ['Disclosure control', 'Metric registry', 'Data-quality reconciliation'] },
+    {
+      title: 'Data quality',
+      items: [
+        'Reconciliation: every source row is traced from raw to staging (112,440 rows, none lost), and every measure balances population against eligible and excluded records.',
+        'Flagged and excluded data: real issues, such as admission ids that do not match the ED disposition, are flagged or excluded under governed rules and counted by reason.',
+        'Governed metrics: one registry defines every metric, dimension and target, so the dashboard and Ask H-Analyze always agree.',
+      ],
+    },
+    {
+      title: 'Responsible public data',
+      items: [
+        'Open MIMIC demo: the public build uses the open MIMIC-IV and MIMIC-IV-ED demo subsets (100 patients), downloaded from PhysioNet at build time.',
+        'Illustrative sample: every page is labelled “Open MIMIC demo · Illustrative sample”; results are not hospital-wide performance or a benchmark, and shifted dates mean no calendar trends.',
+        'Aggregate data only: the browser receives aggregate tables, with no identifiers, timestamps or patient-level drill-down, confirmed by an independent scan of every build.',
+        'Small-cell suppression: groups of 1 to 10 records are withheld, with any cell that would let a withheld value be worked out, and credentialed MIMIC data is never published.',
+        'Not a clinical system: H-Analyze is operational analytics and gives no diagnosis, treatment or clinical advice.',
+      ],
+    },
   ],
-  testing:
-    'dbt tests, Python tests, frontend unit tests and browser tests at four screen sizes run in GitHub Actions on every change, and the site deploys only when they pass. The live demo’s Technical proof panel shows the current counts.',
-  tech: 'Python · SQL · dbt · DuckDB · React · TypeScript · ECharts · GitHub Actions',
 } as const;
 
 export const ASK = {
   heading: 'Ask H-Analyze',
-  lead: 'Natural-language questions about governed healthcare metrics, answered with evidence.',
   flow: ['Natural-language question', 'Controlled intent', 'Governed metric', 'Disclosure-safe evidence', 'Grounded answer'],
   noSql: 'No arbitrary SQL is generated.',
   text: 'Each question maps to one of a fixed set of approved analytical intents, with no generative AI model involved. Every number in an answer shows its metric, sample size, filter and source, and calendar, clinical and patient-level requests are declined with a reason.',
@@ -161,34 +153,18 @@ export const ASK = {
   },
 } as const;
 
-export const DATA_USE = {
-  heading: 'Responsible Healthcare Data Use',
-  items: [
-    'Open MIMIC demo: the public build uses the open MIMIC-IV and MIMIC-IV-ED demo subsets (100 patients), downloaded from PhysioNet at build time.',
-    'Illustrative sample: every page is labelled “Open MIMIC demo · Illustrative sample”; results are not hospital-wide performance or a benchmark.',
-    'De-identified source: MIMIC is de-identified by its publisher and its dates are shifted, so H-Analyze offers no calendar trends.',
-    'Aggregate data only: the browser receives aggregate tables, with no identifiers, timestamps or patient-level drill-down.',
-    'Disclosure controls: small groups are withheld and audited, and credentialed MIMIC data never leaves the builder’s machine.',
-    'Not a clinical system: H-Analyze is operational analytics and gives no diagnosis, treatment or clinical advice.',
-  ],
-} as const;
-
-export const EXPLORE = {
+/** The closing call to action (not a section-navigation item). */
+export const CLOSING = {
   heading: 'Explore H-Analyze',
-  recommendedLabel: 'Recommended path',
-  recommended: ['Executive Overview', 'Laboratory Performance', 'Ask H-Analyze'],
   primaryCta: 'Try Live Demo',
   secondaryCta: 'View GitHub',
-  docsCta: 'Read Technical Documentation',
+  docsCta: 'Read the technical documentation',
 } as const;
 
 export const SECTION_NAV = [
-  { label: 'Demonstrates', target: 'ha-demonstrates-title' },
-  { label: 'Pipeline', target: 'ha-pipeline-title' },
+  { label: 'Capabilities', target: 'ha-demonstrates-title' },
+  { label: 'How It Works', target: 'ha-how-title' },
   { label: 'Analytics', target: 'ha-screens-title' },
   { label: 'Data Quality', target: 'ha-quality-title' },
-  { label: 'Architecture', target: 'ha-architecture-title' },
-  { label: 'Ask', target: 'ha-ask-title' },
-  { label: 'Data Use', target: 'ha-data-title' },
-  { label: 'Explore', target: 'ha-explore-title' },
+  { label: 'Ask H-Analyze', target: 'ha-ask-title' },
 ] as const;

@@ -3155,19 +3155,17 @@ a:focus-visible {
 
 /* ---- H-Analyze by ProbeSyQ project page ----
  * The ResolveDesk page's patterns (timeline, flow, gallery, checklist, tinted
- * close), plus grouped technology tags and the "no SQL" statement. */
+ * close), plus grouped checklists, a closing strip and the "no SQL" statement. */
 .ha-check__label {
   font-weight: 650;
   color: var(--ink);
 }
 
-.ha-stack {
-  display: grid;
-  gap: 20px;
+.ha-group {
   margin-top: 28px;
 }
 
-.ha-stack__title {
+.ha-group__title {
   margin: 0;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -3176,8 +3174,30 @@ a:focus-visible {
   color: var(--muted);
 }
 
-.ha-stack .project-card__tags {
-  margin-top: 8px;
+.ha-group .rd-checks {
+  margin-top: 10px;
+}
+
+/* Closing call to action: one compact strip, wrapping on small screens. */
+.ha-closing__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.ha-closing__title {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.rd-live .ha-closing__row .try-it__actions {
+  margin-top: 0;
+}
+
+.ha-closing__row .ha-docs {
+  margin: 0;
 }
 
 .ha-ask__nosql {

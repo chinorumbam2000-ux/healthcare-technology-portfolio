@@ -2,18 +2,16 @@ import ActionButtons from '../../components/ActionButtons';
 import ExternalLink from '../../components/ExternalLink';
 import Screenshot from '../../components/Screenshot';
 import {
-  ARCHITECTURE,
   ASK,
   ASK_URL,
-  DATA_USE,
+  CLOSING,
   DEMONSTRATES,
   DOCS_URL,
-  EXPLORE,
   GALLERY,
   HANALYZE,
   HERO_SHOT,
+  HOW_IT_WORKS,
   LIVE_DEMO_URL,
-  PIPELINE,
   QUALITY,
   SCREENS,
   SOURCE_CODE_URL,
@@ -108,18 +106,18 @@ function Demonstrates() {
   );
 }
 
-/** The pipeline as a numbered vertical timeline, source to Ask H-Analyze. */
-function Pipeline() {
+/** How it works: one numbered flow from source to Ask H-Analyze, then testing and the stack, once. */
+function HowItWorks() {
   return (
-    <section className="case-section" aria-labelledby="ha-pipeline-title">
+    <section className="case-section" aria-labelledby="ha-how-title">
       <div className="container case-section__grid">
-        <h2 id="ha-pipeline-title" className="case-section__title">
-          {PIPELINE.heading}
+        <h2 id="ha-how-title" className="case-section__title">
+          {HOW_IT_WORKS.heading}
         </h2>
         <div className="rd-incident">
-          <p className="about__lead">{PIPELINE.lead}</p>
+          <p className="about__lead">{HOW_IT_WORKS.lead}</p>
           <ol className="phases rd-steps" aria-label="The H-Analyze pipeline, from source data to Ask H-Analyze">
-            {PIPELINE.steps.map((step, i) => (
+            {HOW_IT_WORKS.steps.map((step, i) => (
               <li key={step.title} className="phase">
                 <span className="phase__marker" aria-hidden="true">
                   {i + 1}
@@ -131,6 +129,8 @@ function Pipeline() {
               </li>
             ))}
           </ol>
+          <p className="rd-arch__testing">{HOW_IT_WORKS.testing}</p>
+          <p className="rd-tech">{HOW_IT_WORKS.tech}</p>
         </div>
       </div>
     </section>
@@ -174,6 +174,7 @@ function Screens() {
   );
 }
 
+/** Data quality and responsible public-data use, as two groups. */
 function Quality() {
   return (
     <section className="case-section" aria-labelledby="ha-quality-title">
@@ -183,38 +184,12 @@ function Quality() {
         </h2>
         <div className="rd-arch">
           <p className="about__lead">{QUALITY.lead}</p>
-          <CheckList items={QUALITY.items} label="Data-quality and governance controls" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Architecture() {
-  return (
-    <section className="case-section" aria-labelledby="ha-architecture-title">
-      <div className="container case-section__grid">
-        <h2 id="ha-architecture-title" className="case-section__title">
-          {ARCHITECTURE.heading}
-        </h2>
-        <div className="rd-arch">
-          <p className="about__lead">{ARCHITECTURE.lead}</p>
-          <div className="ha-stack">
-            {ARCHITECTURE.groups.map((group) => (
-              <div key={group.title} className="ha-stack__group">
-                <h3 className="ha-stack__title">{group.title}</h3>
-                <ul role="list" className="project-card__tags">
-                  {group.items.map((item) => (
-                    <li key={item} className="project-card__tag">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <p className="rd-arch__testing">{ARCHITECTURE.testing}</p>
-          <p className="rd-tech">{ARCHITECTURE.tech}</p>
+          {QUALITY.groups.map((group) => (
+            <div key={group.title} className="ha-group">
+              <h3 className="ha-group__title">{group.title}</h3>
+              <CheckList items={group.items} label={group.title} />
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -231,7 +206,6 @@ function Ask() {
             {ASK.heading}
           </h2>
           <div className="rd-arch">
-            <p className="about__lead">{ASK.lead}</p>
             <ol className="rd-flow" aria-label="How Ask H-Analyze answers, from question to grounded answer">
               {ASK.flow.map((step, i) => (
                 <li key={step} className="rd-flow__step">
@@ -263,69 +237,43 @@ function Ask() {
   );
 }
 
-function DataUse() {
+/** The closing call to action: the two ways in and the documentation. */
+function Closing() {
   return (
-    <section className="case-section" aria-labelledby="ha-data-title">
-      <div className="container case-section__grid">
-        <h2 id="ha-data-title" className="case-section__title">
-          {DATA_USE.heading}
+    <section className="case-section rd-live ha-closing" aria-labelledby="ha-closing-title">
+      <div className="container ha-closing__row">
+        <h2 id="ha-closing-title" className="ha-closing__title">
+          {CLOSING.heading}
         </h2>
-        <CheckList items={DATA_USE.items} />
-      </div>
-    </section>
-  );
-}
-
-function Explore() {
-  return (
-    <section className="case-section rd-live" aria-labelledby="ha-explore-title">
-      <div className="container case-section__grid">
-        <h2 id="ha-explore-title" className="case-section__title">
-          {EXPLORE.heading}
-        </h2>
-        <div className="case-section__body">
-          <p className="rd-path">
-            <span className="rd-path__label">{EXPLORE.recommendedLabel}:</span>{' '}
-            {EXPLORE.recommended.map((step, i) => (
-              <span key={step}>
-                {i > 0 && <span aria-hidden="true"> → </span>}
-                {i > 0 && <span className="sr-only">, then </span>}
-                <strong>{step}</strong>
-              </span>
-            ))}
-          </p>
-          <ActionButtons
-            primary={{ label: EXPLORE.primaryCta, href: LIVE_DEMO_URL }}
-            secondary={{ label: EXPLORE.secondaryCta, href: SOURCE_CODE_URL }}
-          />
-          <p className="ha-docs">
-            <ExternalLink href={DOCS_URL} className="ha-text-link">
-              {EXPLORE.docsCta}
-            </ExternalLink>
-          </p>
-        </div>
+        <ActionButtons
+          primary={{ label: CLOSING.primaryCta, href: LIVE_DEMO_URL }}
+          secondary={{ label: CLOSING.secondaryCta, href: SOURCE_CODE_URL }}
+        />
+        <p className="ha-docs">
+          <ExternalLink href={DOCS_URL} className="ha-text-link">
+            {CLOSING.docsCta}
+          </ExternalLink>
+        </p>
       </div>
     </section>
   );
 }
 
 /**
- * The H-Analyze by ProbeSyQ project page, in page order: hero, what it
- * demonstrates, the pipeline, the analytics, data quality and governance,
- * architecture, Ask H-Analyze, responsible data use, and where to explore it.
+ * The H-Analyze by ProbeSyQ project page, in page order: hero, capabilities,
+ * how it works, the analytics, data quality and responsible use, Ask
+ * H-Analyze, and a closing call to action.
  */
 export default function HAnalyzeCaseStudy() {
   return (
     <>
       <Hero />
       <Demonstrates />
-      <Pipeline />
+      <HowItWorks />
       <Screens />
       <Quality />
-      <Architecture />
       <Ask />
-      <DataUse />
-      <Explore />
+      <Closing />
     </>
   );
 }

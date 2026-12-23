@@ -69,13 +69,29 @@ describe('Portfolio homepage', () => {
   it('presents H-Analyze as its own analytics-engineering project, with a screenshot', () => {
     const card = screen.getAllByRole('article')[2];
     expect(text(card)).toContain('Healthcare Analytics Engineering & Decision Intelligence');
-    expect(text(card)).toContain('H-Analyze by ProbeSyQ is a healthcare analytics engineering and decision-intelligence platform');
-    expect(within(card).getByRole('list').children.length).toBeGreaterThanOrEqual(5);
+    expect(text(card)).toContain(
+      'H-Analyze turns healthcare operational data into tested analytical models, governed metrics, interactive BI and evidence-grounded analytics.',
+    );
+    expect([...within(card).getByRole('list').children].map(text)).toEqual([
+      'Analytics engineering — dbt / DuckDB',
+      'Dimensional modeling',
+      'Governed healthcare BI',
+      'Data quality & grounded analytics',
+    ]);
     const img = card.querySelector('img')!;
     expect(img.getAttribute('src')).toMatch(/overview.*\.webp$/);
     expect([img.getAttribute('width'), img.getAttribute('height')]).toEqual(['1440', '900']);
     // Not framed as a clinical tool, nor as part of another project.
     expect(text(card)).not.toMatch(/clinical decision support|diagnos|Signal|ResolveDesk/i);
+  });
+
+  it('balances the three cards: a short description and at most four tags each', () => {
+    const cards = screen.getAllByRole('article');
+    expect(cards).toHaveLength(3);
+    const lengths = cards.map((c) => text(c.querySelector('.project-card__text')).length);
+    lengths.forEach((n) => expect(n).toBeGreaterThan(100));
+    lengths.forEach((n) => expect(n).toBeLessThanOrEqual(170));
+    for (const c of cards) expect(within(c).getByRole('list').children.length).toBe(4);
   });
 
   it('keeps each card to what it is, what it demonstrates and where to explore it', () => {

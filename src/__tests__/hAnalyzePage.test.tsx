@@ -8,16 +8,12 @@ const LIVE = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/';
 const ASK = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/#/ask';
 const SOURCE = 'https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq';
 
-const PIPELINE = 'From Healthcare Data to Decision Intelligence';
 const NAV = [
-  ['Demonstrates', 'What H-Analyze Demonstrates'],
-  ['Pipeline', PIPELINE],
+  ['Capabilities', 'What H-Analyze Demonstrates'],
+  ['How It Works', 'How It Works'],
   ['Analytics', 'Explore the Analytics'],
-  ['Data Quality', 'Data Quality & Governance'],
-  ['Architecture', 'Technical Architecture'],
-  ['Ask', 'Ask H-Analyze'],
-  ['Data Use', 'Responsible Healthcare Data Use'],
-  ['Explore', 'Explore H-Analyze'],
+  ['Data Quality', 'Data Quality & Responsible Use'],
+  ['Ask H-Analyze', 'Ask H-Analyze'],
 ];
 
 describe('H-Analyze by ProbeSyQ project page', () => {
@@ -30,7 +26,7 @@ describe('H-Analyze by ProbeSyQ project page', () => {
     const hero = screen.getByRole('region', { name: 'H-Analyze by ProbeSyQ' });
     expect(text(hero)).toContain('Healthcare Analytics Engineering & Decision Intelligence');
     expect(text(hero)).toContain(
-      'H-Analyze demonstrates healthcare analytics engineering, business intelligence and governed natural-language analytics using real open healthcare data.',
+      'H-Analyze transforms real open healthcare data into tested analytical models, governed metrics, interactive BI and evidence-grounded analytics.',
     );
     expect(within(hero).getAllByRole('link').map((a) => [text(a), a.getAttribute('href')])).toEqual([
       ['Try Live Demo (opens in a new tab)', LIVE],
@@ -65,26 +61,29 @@ describe('H-Analyze by ProbeSyQ project page', () => {
       expect(text(target)).toBe(NAV[i][1]);
       expect(target?.closest('section')?.getAttribute('aria-labelledby')).toBe(target?.id);
     });
-    expect(screen.getAllByRole('heading', { level: 2 }).map(text)).toEqual(NAV.map(([, heading]) => heading));
+    // The closing call to action follows the navigated sections and is not a navigation item.
+    expect(screen.getAllByRole('heading', { level: 2 }).map(text)).toEqual([...NAV.map(([, heading]) => heading), 'Explore H-Analyze']);
   });
 
-  it('lists six capabilities H-Analyze demonstrates', () => {
+  it('lists four capabilities H-Analyze demonstrates', () => {
     const section = screen.getByRole('region', { name: 'What H-Analyze Demonstrates' });
     expect(within(section).getAllByRole('heading', { level: 3 }).map(text)).toEqual([
-      'Analytics engineering with SQL & dbt',
-      'Governed metrics',
-      'BI & dashboard design',
-      'Healthcare data quality',
-      'Natural-language analytics',
-      'Responsible public-data handling',
+      'Analytics Engineering',
+      'Governed Healthcare BI',
+      'Data Quality & Governance',
+      'Grounded Analytical Interaction',
     ]);
   });
 
-  it('shows the pipeline from source to Ask H-Analyze', () => {
-    const section = screen.getByRole('region', { name: PIPELINE });
+  it('shows how it works as one flow, with the stack once and no test counts', () => {
+    const section = screen.getByRole('region', { name: 'How It Works' });
     expect(within(section).getAllByRole('heading', { level: 3 }).map(text)).toEqual([
       'Source', 'DuckDB', 'dbt', 'Dimensional model', 'Governed metrics', 'Dashboard', 'Ask H-Analyze',
     ]);
+    expect(text(section.querySelector('.rd-tech'))).toBe('Python · SQL · dbt · DuckDB · React · TypeScript · ECharts · GitHub Actions');
+    expect(document.querySelectorAll('.rd-tech')).toHaveLength(1);
+    expect(text(section)).toContain('About & technical proof dialog shows the current counts');
+    expect(page()).not.toMatch(/\d[\d,]* (automated )?tests/i);
   });
 
   it('narrates four screenshots: the overview, two analytics views and Ask H-Analyze, each with its capability', () => {
@@ -100,25 +99,22 @@ describe('H-Analyze by ProbeSyQ project page', () => {
     const screens = screen.getByRole('region', { name: 'Explore the Analytics' });
     const captions = [...screens.querySelectorAll('figcaption')].map(text);
     expect(captions).toHaveLength(2);
-    expect(captions[0]).toMatch(/^Laboratory Performance ?Compares governed turnaround-time metrics/);
-    expect(captions[1]).toMatch(/^Workflow Bottlenecks ?Shows where measurable/);
+    expect(captions[0]).toMatch(/^Laboratory Performance ?Proves governed turnaround metrics/);
+    expect(captions[1]).toMatch(/^Workflow Bottlenecks ?Proves a valid stage decomposition/);
   });
 
-  it('explains data quality and governance without hiding issues', () => {
-    const section = screen.getByRole('region', { name: 'Data Quality & Governance' });
-    expect(text(section)).toContain('H-Analyze does not silently clean inconvenient records.');
-    const items = within(within(section).getByRole('list', { name: 'Data-quality and governance controls' })).getAllByRole('listitem').map(text);
-    expect(items.map((i) => i.split(':')[0])).toEqual([
-      'Reconciliation', 'Flagged and excluded data', 'Small-cell suppression', 'Governed metrics', 'No raw patient data in the browser',
+  it('groups data quality and responsible public-data use, without hiding issues', () => {
+    const section = screen.getByRole('region', { name: 'Data Quality & Responsible Use' });
+    expect(text(section)).toContain('H-Analyze does not silently clean inconvenient records');
+    expect(within(section).getAllByRole('heading', { level: 3 }).map(text)).toEqual(['Data quality', 'Responsible public data']);
+    const labels = (name: string) =>
+      within(within(section).getByRole('list', { name })).getAllByRole('listitem').map((i) => text(i).split(':')[0]);
+    expect(labels('Data quality')).toEqual(['Reconciliation', 'Flagged and excluded data', 'Governed metrics']);
+    expect(labels('Responsible public data')).toEqual([
+      'Open MIMIC demo', 'Illustrative sample', 'Aggregate data only', 'Small-cell suppression', 'Not a clinical system',
     ]);
-  });
-
-  it('groups the technical evidence and keeps test counts out of the page', () => {
-    const section = screen.getByRole('region', { name: 'Technical Architecture' });
-    expect(within(section).getAllByRole('heading', { level: 3 }).map(text)).toEqual(['Analytics engineering', 'Frontend & BI', 'Governance']);
-    expect(text(section.querySelector('.rd-tech'))).toBe('Python · SQL · dbt · DuckDB · React · TypeScript · ECharts · GitHub Actions');
-    expect(text(section)).toContain('Technical proof panel shows the current counts');
-    expect(page()).not.toMatch(/\d[\d,]* (automated )?tests/i);
+    expect(page()).not.toMatch(/clinical decision support|clinical AI assistant|production-ready|HIPAA compliant|enterprise-grade/i);
+    expect(page()).not.toMatch(/LLM|large language model|text-to-SQL/i);
   });
 
   it('explains Ask H-Analyze as controlled intents, states that no SQL is generated, and links to it', () => {
@@ -131,31 +127,19 @@ describe('H-Analyze by ProbeSyQ project page', () => {
     expect(within(section).getAllByRole('img')).toHaveLength(1);
   });
 
-  it('states responsible data use, and never presents H-Analyze as a clinical tool', () => {
-    const section = screen.getByRole('region', { name: 'Responsible Healthcare Data Use' });
-    expect(within(section).getAllByRole('listitem')).toHaveLength(6);
-    for (const s of ['Open MIMIC demo', 'Illustrative sample', 'De-identified source', 'Aggregate data only', 'Disclosure controls']) {
-      expect(text(section)).toContain(s);
-    }
-    expect(page()).not.toMatch(/clinical decision support|clinical AI assistant|production-ready|HIPAA compliant|enterprise-grade/i);
-    expect(page()).not.toMatch(/LLM|large language model|text-to-SQL/i);
-  });
-
-  it('closes with Explore H-Analyze: the recommended path, Try Live Demo, View GitHub and the documentation', () => {
+  it('closes with one call to action: Try Live Demo, View GitHub and the documentation, without a recommended path', () => {
     const section = screen.getByRole('region', { name: 'Explore H-Analyze' });
-    expect(text(section.querySelector('.rd-path'))).toBe(
-      'Recommended path: Executive Overview → , then Laboratory Performance → , then Ask H-Analyze',
-    );
+    expect(section.querySelector('.rd-path')).toBeNull();
     expect(within(section).getAllByRole('link').map((a) => [text(a), a.getAttribute('href')])).toEqual([
       ['Try Live Demo (opens in a new tab)', LIVE],
       ['View GitHub (opens in a new tab)', SOURCE],
-      ['Read Technical Documentation (opens in a new tab)', `${SOURCE}#documentation`],
+      ['Read the technical documentation (opens in a new tab)', `${SOURCE}#documentation`],
     ]);
   });
 
   it('opens every external link in a new tab, safely', () => {
     const external = screen.getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('http'));
-    expect(external).toHaveLength(6); // hero 2, Ask 1, Explore 3
+    expect(external).toHaveLength(6); // hero 2, Ask 1, closing 3
     external.forEach((a) => {
       expect(a.getAttribute('target')).toBe('_blank');
       expect(a.getAttribute('rel')).toBe('noopener noreferrer');
