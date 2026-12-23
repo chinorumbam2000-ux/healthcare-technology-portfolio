@@ -12,6 +12,9 @@ export const LIVE_DEMO_URL = 'https://chinorumbam2000-ux.github.io/h-analyze-by-
 /** Ask H-Analyze, inside the live application. */
 export const ASK_URL = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/#/ask';
 
+/** Analyze Your Data: the Healthcare Data Workspace, inside the live application. */
+export const WORKSPACE_URL = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/#/workspace';
+
 /** The source repository (public). */
 export const SOURCE_CODE_URL = 'https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq';
 
@@ -80,6 +83,11 @@ export const HOW_IT_WORKS = {
   testing:
     'dbt tests, Python tests, frontend unit tests and browser tests at four screen sizes run in GitHub Actions on every change, and the site deploys only when they pass. The live application’s About & technical proof dialog shows the current counts.',
   tech: 'Python · SQL · dbt · DuckDB · React · TypeScript · ECharts · GitHub Actions',
+  workspace: {
+    title: 'Local healthcare data workspace',
+    text: 'Analyze Your Data applies the same method to a visitor’s own laboratory or ED file: semantic mapping, a data-quality review and a generated dashboard, processed locally in the browser with DuckDB-Wasm and not uploaded.',
+    cta: 'Analyze Your Data',
+  },
 } as const;
 
 export const SCREENS = {

@@ -15,6 +15,7 @@ import {
   QUALITY,
   SCREENS,
   SOURCE_CODE_URL,
+  WORKSPACE_URL,
 } from './hanalyze';
 import askShot from './screenshots/ask.webp';
 import bottlenecksShot from './screenshots/bottlenecks.webp';
@@ -130,6 +131,12 @@ function HowItWorks() {
             ))}
           </ol>
           <p className="rd-arch__testing">{HOW_IT_WORKS.testing}</p>
+          <p className="rd-arch__testing ha-workspace" data-testid="ha-workspace">
+            <strong>{HOW_IT_WORKS.workspace.title}.</strong> {HOW_IT_WORKS.workspace.text}{' '}
+            <ExternalLink href={WORKSPACE_URL} className="ha-text-link">
+              {HOW_IT_WORKS.workspace.cta}
+            </ExternalLink>
+          </p>
           <p className="rd-tech">{HOW_IT_WORKS.tech}</p>
         </div>
       </div>

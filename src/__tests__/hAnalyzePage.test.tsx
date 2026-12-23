@@ -144,9 +144,16 @@ describe('H-Analyze by ProbeSyQ project page', () => {
     ]);
   });
 
+  it('mentions the local healthcare data workspace once, with its link', () => {
+    const note = screen.getByTestId('ha-workspace');
+    expect(note.textContent).toContain('Local healthcare data workspace');
+    expect(note.textContent).toContain('processed locally in the browser');
+    expect(within(note).getByRole('link').getAttribute('href')).toBe('https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/#/workspace');
+  });
+
   it('opens every external link in a new tab, safely', () => {
     const external = screen.getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('http'));
-    expect(external).toHaveLength(6); // hero 2, Ask 1, closing 3
+    expect(external).toHaveLength(7); // hero 2, workspace 1, Ask 1, closing 3
     external.forEach((a) => {
       expect(a.getAttribute('target')).toBe('_blank');
       expect(a.getAttribute('rel')).toBe('noopener noreferrer');
