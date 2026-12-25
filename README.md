@@ -11,18 +11,18 @@ published on GitHub Pages.
 | --- | --- | --- |
 | Homepage | `/` | Introduction, focus areas, target roles, and the three featured projects |
 | Signal | `/signal/` | **Signal by ProbeSyQ — Outbreak Intelligence**, the MS Healthcare Technology capstone case study |
-| ResolveDesk | `/resolvedesk/` | **ResolveDesk by ProbeSyQ — Healthcare Application Support & Issue Resolution Platform** |
+| ResolveDesk | `/resolvedesk/` | **ResolveDesk by ProbeSyQ — Healthcare Application Support & Incident Resolution Platform** |
 | H-Analyze | `/h-analyze/` | **H-Analyze by ProbeSyQ — Healthcare Analytics Engineering & Decision Intelligence** |
 
 Links to the site's older single-page Signal anchors (such as `#pitch-title`) are forwarded to the matching
 section of `/signal/`.
 
-Each application lives in its own repository; this site links to their live demos and source:
-[signal-by-probesyq](https://github.com/chinorumbam2000-ux/signal-by-probesyq),
-[resolvedesk-by-probesyq](https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq) and
-[h-analyze-by-probesyq](https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq). The ResolveDesk
-screenshots are copies of those in the ResolveDesk repository (`docs/screenshots/`), captured from its public
-demo. The H-Analyze screenshots are WebP crops of the H-Analyze repository's `docs/screenshots/`, captured from
+Each application lives in its own repository. This site links to their live versions, to the source of
+[signal-by-probesyq](https://github.com/chinorumbam2000-ux/signal-by-probesyq) and
+[h-analyze-by-probesyq](https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq), and to the public documentation of
+[resolvedesk-by-probesyq](https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq), whose source is private. The
+ResolveDesk screenshots and `assurance-summary.json`, the source of the figures shown, are unedited copies of the files in
+that repository's `docs/` folder. The H-Analyze screenshots are WebP crops of the H-Analyze repository's `docs/screenshots/`, captured from
 its live demo.
 
 ```text

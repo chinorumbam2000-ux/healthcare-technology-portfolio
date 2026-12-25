@@ -5,10 +5,10 @@
 import type { Action } from '../components/ActionButtons';
 import { ABOUT, LIVE_APP_URL, SIGNAL, SOURCE_CODE_URL as SIGNAL_SOURCE_URL } from '../projects/signal/signal';
 import {
+  DOCUMENTATION_URL as RESOLVEDESK_DOCUMENTATION_URL,
   LIVE_DEMO_URL,
   RESOLVEDESK,
   RESOLVEDESK_CARD,
-  SOURCE_CODE_URL as RESOLVEDESK_SOURCE_URL,
 } from '../projects/resolvedesk/resolvedesk';
 import {
   HANALYZE,
@@ -37,7 +37,7 @@ export const HOME = {
 
 export const PROJECTS_INTRO = {
   heading: 'Featured projects',
-  text: 'Three working projects, each with a live application and public source code. Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems carrying that data are supported when something goes wrong; H-Analyze shows how operational data becomes governed, trustworthy analytics.',
+  text: 'Three working projects, each with a live application. Signal and H-Analyze have public source code; ResolveDesk has public technical documentation, and its source is private. Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems carrying that data are supported when something goes wrong; H-Analyze shows how operational data becomes governed, trustworthy analytics.',
 } as const;
 
 export type ProjectCardContent = {
@@ -82,7 +82,7 @@ export const PROJECT_CARDS: ReadonlyArray<ProjectCardContent> = [
     tagsHeading: 'Demonstrates',
     tags: RESOLVEDESK_CARD.tags,
     primary: { label: RESOLVEDESK.primaryCta, href: LIVE_DEMO_URL },
-    secondary: { label: RESOLVEDESK.secondaryCta, href: RESOLVEDESK_SOURCE_URL },
+    secondary: { label: RESOLVEDESK.secondaryCta, href: RESOLVEDESK_DOCUMENTATION_URL },
   },
   {
     page: 'h-analyze',

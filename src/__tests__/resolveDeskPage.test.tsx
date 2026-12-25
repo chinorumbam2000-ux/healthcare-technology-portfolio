@@ -1,19 +1,21 @@
 import { render, screen, within } from '@testing-library/react';
 import ResolveDeskPage from '../pages/ResolveDeskPage';
+import assurance from '../projects/resolvedesk/assurance-summary.json';
 
 const text = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
 const page = () => (document.body.textContent ?? '').replace(/\s+/g, ' ');
 
 const LIVE = 'https://chinorumbam2000-ux.github.io/resolvedesk-by-probesyq/';
-const SOURCE = 'https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq';
+const DOCUMENTATION = 'https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq';
 
-const INCIDENT = 'How ResolveDesk Handles a Healthcare Support Incident';
+const INCIDENT = 'One Incident, From Disruption to Recovery';
 const NAV = [
-  ['Demonstrates', 'What ResolveDesk Demonstrates'],
+  ['Problem', 'The Problem It Addresses'],
+  ['Capabilities', 'What ResolveDesk Does'],
   ['Incident', INCIDENT],
   ['Screens', 'Inside ResolveDesk'],
-  ['Architecture', 'Technical Architecture'],
-  ['Data Use', 'Responsible Healthcare Data Use'],
+  ['Evidence', 'Architecture and Evidence'],
+  ['Data Use', 'Scope and Responsible Data Use'],
   ['Explore', 'Explore ResolveDesk'],
 ];
 
@@ -25,16 +27,16 @@ describe('ResolveDesk by ProbeSyQ project page', () => {
   it('leads with the title, subtitle, a short description and the two actions', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('ResolveDesk by ProbeSyQ');
     const hero = screen.getByRole('region', { name: 'ResolveDesk by ProbeSyQ' });
-    expect(text(hero)).toContain('Healthcare Application Support & Issue Resolution Platform');
+    expect(text(hero)).toContain('Healthcare Application Support & Incident Resolution Platform');
     expect(text(hero)).toContain(
-      'It is a working full-stack application, demonstrated publicly with synthetic data.',
+      'ResolveDesk by ProbeSyQ is a healthcare application-support and incident-resolution platform designed to manage clinical information system disruptions through evidence-based investigation, corrective action, technical validation, operational recovery and knowledge retention.',
     );
     const links = within(hero).getAllByRole('link');
     expect(links.map((a) => [text(a), a.getAttribute('href')])).toEqual([
-      ['Try Live Demo (opens in a new tab)', LIVE],
-      ['View Source Code (opens in a new tab)', SOURCE],
+      ['Open the Public Workspace (opens in a new tab)', LIVE],
+      ['View Technical Documentation (opens in a new tab)', DOCUMENTATION],
     ]);
-    expect(within(hero).getByRole('img').getAttribute('alt')).toMatch(/^ResolveDesk ticket INC-1001/);
+    expect(within(hero).getByRole('img').getAttribute('alt')).toMatch(/INC-1015/);
     // The hero does not walk the lifecycle; the incident section does.
     expect(text(hero)).not.toMatch(/triage|escalat|closure/i);
   });
@@ -62,33 +64,26 @@ describe('ResolveDesk by ProbeSyQ project page', () => {
     });
   });
 
-  it('lists six things ResolveDesk demonstrates, without repeating the hero in paragraphs', () => {
-    const section = screen.getByRole('region', { name: 'What ResolveDesk Demonstrates' });
-    expect(within(section).getAllByRole('heading', { level: 3 }).map(text)).toEqual([
-      'EHR and LIS application support',
-      'Investigation and troubleshooting',
-      'Interface and HL7 incident management',
-      'Escalation and collaboration',
-      'Root cause and validation discipline',
-      'Role-based operational support',
+  it('names three problems, then six capabilities, without repeating the hero in paragraphs', () => {
+    const headings = (name: string) => within(screen.getByRole('region', { name })).getAllByRole('heading', { level: 3 }).map(text);
+    expect(headings('The Problem It Addresses')).toHaveLength(3);
+    expect(headings('What ResolveDesk Does')).toEqual([
+      'Clinical systems investigation',
+      'Laboratory incident simulations',
+      'Validation and recovery',
+      'Return to investigation',
+      'Operational dashboard',
+      'Knowledge and prevention',
     ]);
-    expect(section.querySelectorAll(':scope p:not(.decision__line)')).toHaveLength(0);
   });
 
-  it('walks the seven-step lifecycle through INC-1001, with escalation shown in the INC-1015 simulation, not INC-1001', () => {
+  it('takes INC-1015 from report to recovery, and marks what is required before each end', () => {
     const section = screen.getByRole('region', { name: INCIDENT });
-    const steps = within(section).getAllByRole('heading', { level: 3 }).map(text);
-    expect(steps).toEqual([
-      'Report', 'Triage & Assign', 'Investigate', 'Escalate if Required', 'Corrective Action',
-      'Validate Required before resolution', 'Resolve & Close',
+    expect(within(section).getAllByRole('heading', { level: 3 }).map(text)).toEqual([
+      'Report', 'Investigate', 'Confirm the cause', 'Correct', 'Validate Required before resolution',
+      'Recover Required before closure', 'Close and learn',
     ]);
-    const examples = [...section.querySelectorAll('.rd-step__example')].map(text);
-    expect(examples).toHaveLength(7);
-    expect(examples[3]).toContain('INC-1001 did not need escalation.');
-    expect(examples[3]).toContain('INC-1015');
-    expect(examples[3]).not.toMatch(/INC-1005|INC-1008|complete yourself/);
-    expect(text(section)).toContain('(INC-1001)');
-    expect(text(section)).toContain('guided laboratory support simulations');
+    expect(text(section)).toContain('A synthetic case (INC-1015)');
   });
 
   it('shows five screenshots in all, each with its purpose', () => {
@@ -99,38 +94,47 @@ describe('ResolveDesk by ProbeSyQ project page', () => {
   });
 
   it('shows the architecture once, its server-side controls, and one secondary technology line', () => {
-    const section = screen.getByRole('region', { name: 'Technical Architecture' });
+    const section = screen.getByRole('region', { name: 'Architecture and Evidence' });
     const layers = within(within(section).getByRole('list', { name: /Architecture/ })).getAllByRole('listitem');
     expect(layers.map(text)).toEqual(['React + TypeScript', 'Fastify API', 'PostgreSQL']);
-    expect(within(within(section).getByRole('list', { name: 'Server-side controls' })).getAllByRole('listitem').map(text)).toEqual([
-      'Server-side authentication and role-based access control',
-      'Transactional workflow actions',
-      'Optimistic concurrency protection',
-      'Append-only audit history',
-    ]);
+    expect(within(within(section).getByRole('list', { name: 'Server-side controls' })).getAllByRole('listitem')).toHaveLength(3);
     expect(section.querySelectorAll('.rd-tech')).toHaveLength(1);
-    expect(text(section.querySelector('.rd-tech'))).toBe('React · TypeScript · Fastify · PostgreSQL · REST API · RBAC · GitHub Pages');
     // Security mechanics belong in the ResolveDesk repository, not here.
     expect(page()).not.toMatch(/scrypt|HttpOnly|CSRF|SameSite|rate limit|token hash/i);
   });
 
-  it('states responsible data use without compliance claims', () => {
-    const section = screen.getByRole('region', { name: 'Responsible Healthcare Data Use' });
-    expect(within(section).getAllByRole('listitem')).toHaveLength(5);
-    expect(text(section)).toContain('ResolveDesk is not represented as production clinical software');
-    expect(page()).not.toMatch(/production-ready|enterprise-grade|Epic-certified|HIPAA compliant/i);
-    // The disclaimer appears once on the page.
-    expect(page().match(/No real patient information/g)).toHaveLength(1);
+  it('takes its assurance figures from the generated summary, and says who made the reference model', () => {
+    const section = screen.getByRole('region', { name: 'Architecture and Evidence' });
+    const results = within(section).getByRole('list', { name: /last recorded run/ });
+    const n = (value: number) => value.toLocaleString('en-US');
+    expect(within(results).getAllByRole('listitem')).toHaveLength(4);
+    for (const figure of [assurance.unitTests, assurance.databaseTests, assurance.requestsToApi + assurance.requestsToWorkspace, assurance.dashboards]) {
+      expect(text(results)).toContain(n(figure));
+    }
+    expect(text(results)).toContain(`${assurance.faultsCaught} of ${assurance.faultsPlanted}`);
+    expect(text(section)).toContain('by the same author. It is not an outside audit.');
   });
 
-  it('closes with Explore ResolveDesk: the recommended path and Try Live Demo and View Full Source', () => {
+  it('states responsible data use without compliance claims', () => {
+    const section = screen.getByRole('region', { name: 'Scope and Responsible Data Use' });
+    expect(within(section).getAllByRole('listitem')).toHaveLength(5);
+    expect(text(section)).toContain('It has not been clinically validated, makes no compliance or certification claim, and is not ready for unrestricted production use.');
+    expect(page()).not.toMatch(/production-ready|enterprise-grade|Epic-certified|HIPAA compliant/i);
+    // The disclaimer appears once on the page, and nothing calls this a recruiter demo.
+    expect(page().match(/no PHI is used/g)).toHaveLength(1);
+    expect(page()).not.toMatch(/recruiter|live demo/i);
+  });
+
+  it('closes with Explore ResolveDesk: the suggested path and the two actions', () => {
     const section = screen.getByRole('region', { name: 'Explore ResolveDesk' });
-    // Read aloud: "Application Analyst, then Try a guided incident"; shown with an arrow.
-    expect(text(section.querySelector('.rd-path'))).toBe('Recommended demo: Application Analyst → , then Try a guided incident');
+    // Read aloud: "Application Analyst, then Incident Simulations, then INC-1015"; shown with arrows.
+    expect(text(section.querySelector('.rd-path'))).toBe('Suggested path: Application Analyst → , then Incident Simulations → , then INC-1015');
     expect(within(section).getAllByRole('link').map((a) => [text(a), a.getAttribute('href')])).toEqual([
-      ['Try Live Demo (opens in a new tab)', LIVE],
-      ['View Full Source (opens in a new tab)', SOURCE],
+      ['Open the Public Workspace (opens in a new tab)', LIVE],
+      ['View Technical Documentation (opens in a new tab)', DOCUMENTATION],
     ]);
     expect(within(section).queryAllByRole('img')).toHaveLength(0);
+    // The source is private: nothing on the page offers it.
+    expect(page()).not.toMatch(/source code|full source/i);
   });
 });

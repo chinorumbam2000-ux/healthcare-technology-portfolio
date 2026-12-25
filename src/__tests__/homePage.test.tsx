@@ -6,7 +6,7 @@ const text = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' '
 const SIGNAL_LIVE = 'https://chinorumbam2000-ux.github.io/signal-by-probesyq/';
 const SIGNAL_SOURCE = 'https://github.com/chinorumbam2000-ux/signal-by-probesyq';
 const RD_LIVE = 'https://chinorumbam2000-ux.github.io/resolvedesk-by-probesyq/';
-const RD_SOURCE = 'https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq';
+const RD_DOCUMENTATION = 'https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq';
 const HA_LIVE = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/';
 const HA_SOURCE = 'https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq';
 
@@ -53,8 +53,8 @@ describe('Portfolio homepage', () => {
       ['View Source Code (opens in a new tab)', SIGNAL_SOURCE],
     ]);
     expect(external(cards[1]).map((a) => [text(a), a.getAttribute('href')])).toEqual([
-      ['Try Live Demo (opens in a new tab)', RD_LIVE],
-      ['View Source Code (opens in a new tab)', RD_SOURCE],
+      ['Open the Public Workspace (opens in a new tab)', RD_LIVE],
+      ['View Technical Documentation (opens in a new tab)', RD_DOCUMENTATION],
     ]);
     expect(external(cards[2]).map((a) => [text(a), a.getAttribute('href')])).toEqual([
       ['Open H-Analyze (opens in a new tab)', HA_LIVE],
@@ -96,8 +96,8 @@ describe('Portfolio homepage', () => {
 
   it('keeps each card to what it is, what it demonstrates and where to explore it', () => {
     const card = screen.getAllByRole('article')[1];
-    expect(text(card)).toContain('Healthcare Application Support & Issue Resolution Platform');
-    expect(text(card)).toContain('full-stack healthcare application support platform for managing EHR, LIS, interface, and clinical system incidents');
+    expect(text(card)).toContain('Healthcare Application Support & Incident Resolution Platform');
+    expect(text(card)).toContain('from clinical impact to a proven cause, a validated fix and a department that has recovered');
     // No workflow walk-through on the homepage.
     expect(text(screen.getByRole('main'))).not.toMatch(/triage, investigation|root cause, validation and closure/i);
     for (const c of screen.getAllByRole('article')) {
@@ -113,6 +113,12 @@ describe('Portfolio homepage', () => {
     expect(intro.match(/Medical Laboratory Sciences/g)).toHaveLength(1);
     expect(intro.match(/interoperability/gi)).toHaveLength(1);
     expect(intro.match(/analytics/gi)).toHaveLength(1);
+  });
+
+  it('says which projects have public source code, and that ResolveDesk does not', () => {
+    expect(text(screen.getByRole('region', { name: 'Featured projects' }))).toContain(
+      'Signal and H-Analyze have public source code; ResolveDesk has public technical documentation, and its source is private.',
+    );
   });
 
   it('positions the three projects as complementary, once', () => {

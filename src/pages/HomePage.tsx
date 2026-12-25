@@ -4,7 +4,7 @@ import { HOME, PROJECTS_INTRO, PROJECT_CARDS } from '../home/home';
 import { HERO_SHOT as HANALYZE_SHOT } from '../projects/hanalyze/hanalyze';
 import hAnalyzeShot from '../projects/hanalyze/screenshots/overview.webp';
 import { HERO_SHOT } from '../projects/resolvedesk/resolvedesk';
-import resolveDeskShot from '../projects/resolvedesk/screenshots/04-ticket-detail-ehr-lis.png';
+import resolveDeskShot from '../projects/resolvedesk/screenshots/02-investigation.png';
 import { DASHBOARD_SHOT } from '../projects/signal/signal';
 import signalShot from '../projects/signal/signal-dashboard.webp';
 import { OWNER_NAME } from '../site';

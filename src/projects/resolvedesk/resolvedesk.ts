@@ -1,24 +1,24 @@
 /**
  * ResolveDesk by ProbeSyQ: every link and line of copy its project page and
- * homepage card show, in one place. The copy is taken from the approved
- * recruiter content in the ResolveDesk repository (docs/portfolio-content.md);
- * nothing here goes beyond it.
+ * homepage card show, in one place. The copy follows the approved wording kept
+ * with the ResolveDesk source; nothing here goes beyond it.
  */
+import assurance from './assurance-summary.json';
 
-/** The public recruiter demo (GitHub Pages, static, synthetic data only). */
+/** The public workspace (GitHub Pages, static, synthetic data only). */
 export const LIVE_DEMO_URL = 'https://chinorumbam2000-ux.github.io/resolvedesk-by-probesyq/';
 
-/** The full-stack source repository (public). */
-export const SOURCE_CODE_URL = 'https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq';
+/** The public product documentation. The full-stack source is private: never link to it. */
+export const DOCUMENTATION_URL = 'https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq';
 
 export const RESOLVEDESK = {
   eyebrow: 'Featured project',
   title: 'ResolveDesk by ProbeSyQ',
-  subtitle: 'Healthcare Application Support & Issue Resolution Platform',
+  subtitle: 'Healthcare Application Support & Incident Resolution Platform',
   description:
-    'ResolveDesk by ProbeSyQ is a healthcare application-support platform built around realistic EHR, LIS and interface incidents. It is a working full-stack application, demonstrated publicly with synthetic data.',
-  primaryCta: 'Try Live Demo',
-  secondaryCta: 'View Source Code',
+    'ResolveDesk by ProbeSyQ is a healthcare application-support and incident-resolution platform designed to manage clinical information system disruptions through evidence-based investigation, corrective action, technical validation, operational recovery and knowledge retention.',
+  primaryCta: 'Open the Public Workspace',
+  secondaryCta: 'View Technical Documentation',
 } as const;
 
 /** The homepage card: what it is, what it demonstrates, and its two actions. */
@@ -26,180 +26,202 @@ export const RESOLVEDESK_CARD = {
   label: 'Clinical application support',
   meta: 'Full-stack application · Synthetic data',
   description:
-    'ResolveDesk is a full-stack healthcare application support platform for managing EHR, LIS, interface, and clinical system incidents through to workflow recovery.',
+    'ResolveDesk takes EHR, LIS and interface disruptions from clinical impact to a proven cause, a validated fix and a department that has recovered.',
   tags: [
-    'EHR / LIS application support',
-    'Troubleshooting & escalation',
-    'Root cause & validation',
-    'Healthcare IT operations',
+    'EHR / LIS incident resolution',
+    'Evidence-based investigation',
+    'Validation & recovery',
+    'Knowledge management',
   ],
 } as const;
 
-export const DEMONSTRATES = {
-  heading: 'What ResolveDesk Demonstrates',
+export const PROBLEM = {
+  heading: 'The Problem It Addresses',
   items: [
     {
-      title: 'EHR and LIS application support',
-      text: 'Intake that records clinical impact and workarounds, triage, priority management and assignment with visible analyst workload.',
+      title: '“Fixed” is not the same as proven',
+      text: 'A corrected setting does not help until the held results arrive, with the right values, where clinicians look. ResolveDesk asks for the evidence before a ticket can be resolved.',
     },
     {
-      title: 'Investigation and troubleshooting',
-      text: 'Structured, append-only investigation notes that build toward a confirmed root cause.',
+      title: 'A working system is not a recovered department',
+      text: 'Results entered by hand still need reconciling and downtime procedures still need to end. Where patient care was affected, the ticket cannot close until the department confirms it.',
     },
     {
-      title: 'Interface and HL7 incident management',
-      text: 'Incidents such as failed ORU result delivery and interface-queue review, tracked and investigated as support work.',
-    },
-    {
-      title: 'Escalation and collaboration',
-      text: 'Escalation to Interface, Infrastructure, Security, Database or Vendor Support, with the analyst’s ownership kept visible.',
-    },
-    {
-      title: 'Root cause and validation discipline',
-      text: 'No resolution without a root cause, corrective action and validation; closure is a separate review.',
-    },
-    {
-      title: 'Role-based operational support',
-      text: 'Separate experiences for requesters, analysts and administrators, with access enforced by the server.',
+      title: 'Lessons disappear into closed tickets',
+      text: 'Confirmed causes, fixes and validation become searchable, and similar past incidents appear during the next investigation.',
     },
   ],
 } as const;
 
-/**
- * The support lifecycle, told through INC-1001, one of the demo's guided
- * laboratory support simulations. INC-1001 had no escalation: that step points
- * to the INC-1015 simulation instead.
- */
+export const CAPABILITIES = {
+  heading: 'What ResolveDesk Does',
+  items: [
+    {
+      title: 'Clinical systems investigation',
+      text: 'Impact on patient care, append-only notes, a suspected cause marked as unconfirmed, and structured hand-offs to interface, infrastructure and vendor teams.',
+    },
+    {
+      title: 'Laboratory incident simulations',
+      text: 'Six interactive incidents across analyzers, middleware, the LIS, interfaces and the EHR, worked from the first evidence to recovery.',
+    },
+    {
+      title: 'Validation and recovery',
+      text: 'Technical checks chosen for each kind of incident, then the department’s own confirmation, before closure.',
+    },
+    {
+      title: 'Return to investigation',
+      text: 'A fix that did not hold goes back to work, with the failed attempt kept unaltered.',
+    },
+    {
+      title: 'Operational dashboard',
+      text: 'What needs attention first, how long it has waited and which departments are affected. Every figure links to its tickets.',
+    },
+    {
+      title: 'Knowledge and prevention',
+      text: 'A library drawn from closed incidents, with prevention recommendations kept apart from completed work.',
+    },
+  ],
+} as const;
+
+/** One incident through the whole lifecycle: INC-1015, which can be worked as a simulation. */
 export const INCIDENT = {
-  heading: 'How ResolveDesk Handles a Healthcare Support Incident',
-  lead: 'Example: a laboratory result not appearing in the EHR',
-  intro: 'Each step below is shown with a synthetic case from the live demo (INC-1001). It is one of ResolveDesk’s guided laboratory support simulations, which an Application Analyst works with the same investigation, escalation, resolution and validation actions as the rest of the application; others cover analyzer-to-LIS transmission failures, corrected-result propagation and critical-result alerting.',
+  heading: 'One Incident, From Disruption to Recovery',
+  lead: 'Example: hematology results not reaching the LIS',
+  intro: 'A synthetic case (INC-1015) that anyone can work through in the public workspace.',
   steps: [
     {
       title: 'Report',
-      text: 'A healthcare application issue is reported with its clinical and operational impact.',
-      example: 'An ED charge nurse cannot see a complete blood count in the EHR for a patient being evaluated for possible sepsis. Workaround: the laboratory reads results by phone with read-back.',
-    },
-    {
-      title: 'Triage & Assign',
-      text: 'Priority, ownership and the affected system are established.',
-      example: 'High priority, assigned to an interface analyst, against the outbound results interface.',
+      text: 'CBC results from both analyzers stop appearing in the LIS. The ED and ICU are waiting, so STAT results are entered by hand under a downtime procedure.',
     },
     {
       title: 'Investigate',
-      text: 'The analyst checks application state, workflow and interface behavior.',
-      example: 'The result is final in the LIS, but the outbound HL7 ORU message is Failed in the interface queue: “Ordering provider not found.” The provider’s identifier changed during re-credentialing; the LIS-to-EHR cross-reference still held the old one.',
+      text: 'Each system is checked in turn. The analyzers have sent their results, and the middleware is holding 142 of them because the LIS refuses its connection.',
     },
     {
-      title: 'Escalate if Required',
-      text: 'The issue may move to Interface, Infrastructure, Security, Database or Vendor Support while analyst ownership remains visible.',
-      example: 'INC-1001 did not need escalation. In the INC-1015 simulation, hematology results held in the middleware after a vendor update are escalated to Vendor Support, who correct the middleware, while the analyst keeps the ticket and protects the results entered by hand during downtime.',
+      title: 'Confirm the cause',
+      text: 'An overnight update had replaced the middleware’s connection settings with vendor defaults.',
     },
     {
-      title: 'Corrective Action',
-      text: 'The underlying issue is addressed.',
-      example: 'The cross-reference was updated and all four failed messages resubmitted and accepted.',
+      title: 'Correct',
+      text: 'The settings are restored with the vendor. The 21 results already entered by hand are held back, so none is duplicated.',
     },
     {
       title: 'Validate',
-      text: 'The analyst confirms expected system behavior has been restored.',
-      example: 'The results display correctly in the EHR, the ED nurse confirmed visibility, and the error queue is empty.',
+      text: 'Synthetic test specimens reach the LIS with matching values, the queue is empty and the manual results agree.',
       required: 'Required before resolution',
     },
     {
-      title: 'Resolve & Close',
-      text: 'Root cause, corrective action and validation are documented before formal closure.',
-      example: 'Resolved with all three documented, then closed after a post-resolution review with credentialing.',
+      title: 'Recover',
+      text: 'The hematology lead confirms normal work and the end of the downtime procedure.',
+      required: 'Required before closure',
+    },
+    {
+      title: 'Close and learn',
+      text: 'After review, the incident joins the knowledge library with a recommendation: compare connection settings after every update.',
     },
   ],
 } as const;
 
 export const SCREENS = {
   heading: 'Inside ResolveDesk',
-  intro: 'Captured from the public recruiter demo as an Application Analyst.',
+  intro: 'Captured from the public workspace as an Application Analyst. All data is synthetic.',
 } as const;
 
-export const ARCHITECTURE = {
-  heading: 'Technical Architecture',
-  lead: 'A working full-stack application. The support lifecycle is enforced by the server, not only by the interface.',
+const n = (value: number) => value.toLocaleString('en-US');
+
+/**
+ * The figures come from assurance-summary.json, an unedited copy of
+ * docs/assurance-summary.json in the public ResolveDesk repository. Its
+ * automated checks generate it. Replace the file; do not type numbers here.
+ */
+export const EVIDENCE = {
+  heading: 'Architecture and Evidence',
+  lead: 'A working full-stack application whose rules are enforced by the server, not only by the interface.',
   layers: ['React + TypeScript', 'Fastify API', 'PostgreSQL'],
   features: [
-    'Server-side authentication and role-based access control',
-    'Transactional workflow actions',
-    'Optimistic concurrency protection',
-    'Append-only audit history',
+    'Server-side sessions and role-based access control',
+    'One transaction per change, with conflicting updates refused',
+    'Append-only audit history, enforced by the database',
   ],
-  testing: 'Over 900 automated tests (775 unit tests and 172 PostgreSQL integration tests) in the repository.',
+  resultsHeading: 'Functional assurance, last recorded run',
+  results: [
+    `${n(assurance.unitTests)} unit tests and ${n(assurance.databaseTests)} database, API and security tests passed`,
+    `${n(assurance.requestsToApi + assurance.requestsToWorkspace)} requests compared with a reference model: ${n(assurance.differences)} differences`,
+    `Dashboard recalculated for ${n(assurance.dashboards)} sets of tickets: ${n(assurance.differences)} differences`,
+    `${n(assurance.faultsCaught)} of ${n(assurance.faultsPlanted)} deliberately introduced faults caught`,
+  ],
+  note: 'The reference model is a separate implementation of the documented workflow, by the same author. It is not an outside audit.',
   tech: 'React · TypeScript · Fastify · PostgreSQL · REST API · RBAC · GitHub Pages',
 } as const;
 
 export const DATA_USE = {
-  heading: 'Responsible Healthcare Data Use',
+  heading: 'Scope and Responsible Data Use',
   items: [
-    'Synthetic support scenarios only: every patient situation, staff member and facility is fictional.',
-    'No real patient information or PHI is used; tickets describe what a system did, not who the patient was.',
-    'Data-minimization safeguards: no patient fields, a visible warning, and refusal of obvious patient identifiers in free text.',
-    'The recruiter demo is a static build that keeps its synthetic data in the browser’s memory; the full-stack implementation is on GitHub.',
-    'ResolveDesk is not represented as production clinical software, and makes no compliance or certification claim.',
+    'Synthetic data only: every incident, person and facility is fictional, and no PHI is used.',
+    'No patient fields, a visible warning, and refusal of obvious patient identifiers in free text.',
+    'The public workspace runs entirely in the browser. The server and database run separately and are not publicly deployed.',
+    'ResolveDesk records support work. It is not connected to any clinical system and does not process HL7 messages.',
+    'It has not been clinically validated, makes no compliance or certification claim, and is not ready for unrestricted production use.',
   ],
 } as const;
 
 export const EXPLORE = {
   heading: 'Explore ResolveDesk',
-  recommendedLabel: 'Recommended demo',
-  recommended: ['Application Analyst', 'Try a guided incident'],
-  primaryCta: 'Try Live Demo',
-  secondaryCta: 'View Full Source',
+  recommendedLabel: 'Suggested path',
+  recommended: ['Application Analyst', 'Incident Simulations', 'INC-1015'],
+  primaryCta: 'Open the Public Workspace',
+  secondaryCta: 'View Technical Documentation',
 } as const;
 
 export const SECTION_NAV = [
-  { label: 'Demonstrates', target: 'rd-demonstrates-title' },
+  { label: 'Problem', target: 'rd-problem-title' },
+  { label: 'Capabilities', target: 'rd-capabilities-title' },
   { label: 'Incident', target: 'rd-incident-title' },
   { label: 'Screens', target: 'rd-screens-title' },
-  { label: 'Architecture', target: 'rd-architecture-title' },
+  { label: 'Evidence', target: 'rd-evidence-title' },
   { label: 'Data Use', target: 'rd-data-title' },
   { label: 'Explore', target: 'rd-explore-title' },
 ] as const;
 
-/** Screenshots from the live demo (1440 px wide captures), each with its purpose. */
+/** Screenshots from the public workspace (1440 × 900), each with its purpose. */
 export const HERO_SHOT = {
   width: 1440,
   height: 900,
-  alt: 'ResolveDesk ticket INC-1001, “CBC results not appearing in EHR”: High priority, Closed, in the Interface / HL7 category, tracked against the Outbound Results Interface (ORU^R01) for the Emergency Department, with an option below the analyst actions to work it as a guided incident.',
-  caption: 'INC-1001 in the live demo: a CBC result missing from the EHR, which can be worked as a guided incident. Synthetic data.',
+  alt: 'ResolveDesk incident simulation for INC-1015: Hematology is in active disruption, the path from analyzer to middleware to LIS shows an issue identified at the middleware, and the evidence from the middleware queue is set beside the explanations to weigh.',
+  caption: 'Investigating an interrupted hematology result feed (INC-1015). Synthetic data.',
 } as const;
 
 export const GALLERY = [
   {
     key: 'dashboard',
-    title: 'Support Operations Dashboard',
-    purpose: 'The team’s workload and resolution time at a glance.',
+    title: 'Operational dashboard',
+    purpose: 'What needs attention first, and which departments are affected.',
     width: 1440,
     height: 900,
-    alt: 'The Support Operations Dashboard: metric cards for open tickets, new tickets, in progress, critical or high priority, resolved tickets and average resolution time, above a table of recent tickets.',
+    alt: 'The dashboard: unresolved, critical and high, escalated and unassigned tickets, those awaiting closure and the median resolution time, above findings from the records and a list of tickets in order of priority.',
   },
   {
-    key: 'queue',
-    title: 'Ticket queue',
-    purpose: 'Triage across EHR, LIS, interface and departmental systems.',
+    key: 'path',
+    title: 'Affected system path',
+    purpose: 'Each system’s state, from the evidence so far.',
     width: 1440,
     height: 900,
-    alt: 'The ticket queue: search, sort and filters for status, priority, category, application, department and assigned analyst, above 24 tickets with priority and status badges and assigned analysts.',
+    alt: 'The path from analyzer to middleware to LIS after a correction: the analyzer is operational, and the middleware and LIS await verification while Hematology is recovering.',
   },
   {
-    key: 'escalation',
-    title: 'Interface Team escalation',
-    purpose: 'Escalation with a reason and change reference, while the analyst keeps ownership.',
+    key: 'recovery',
+    title: 'Validation and recovery',
+    purpose: 'The checks behind the fix, and the department’s confirmation.',
     width: 1440,
     height: 900,
-    alt: 'Ticket INC-1008: clinical and operational impact, three investigation entries from LIS report status to EHR document filing, and a current escalation to the Interface Team awaiting response, with its reason and change reference.',
+    alt: 'The resolution record of INC-1015: technical validation with four of four checks verified, department recovery with three of three points confirmed by the hematology night lead, and the closure review, beside the investigation notes.',
   },
   {
-    key: 'resolution',
-    title: 'Root cause, resolution and validation',
-    purpose: 'Validation recorded before the ticket could be resolved.',
+    key: 'knowledge',
+    title: 'Knowledge library',
+    purpose: 'Confirmed causes and validated fixes, ready to search.',
     width: 1440,
-    height: 1300,
-    alt: 'Ticket INC-1001: five investigation entries beside the documented root cause, no escalation recorded, the resolution with its closure review, and the validation verified before resolution.',
+    height: 900,
+    alt: 'The Knowledge page searched for “interface”: INC-1005 with its root cause, corrective action, workflow affected, technical validation, department recovery and a recommendation.',
   },
 ] as const;

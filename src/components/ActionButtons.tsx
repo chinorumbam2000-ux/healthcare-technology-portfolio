@@ -4,7 +4,7 @@ export type Action = { label: string; href: string };
 
 /**
  * A project's two calls to action: the live application (primary) and its
- * source code (secondary), each opening in a new tab.
+ * source code or documentation (secondary), each opening in a new tab.
  */
 export default function ActionButtons({ primary, secondary, className }: { primary: Action; secondary: Action; className?: string }) {
   return (

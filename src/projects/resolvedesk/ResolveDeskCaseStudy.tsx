@@ -1,29 +1,30 @@
 import ActionButtons from '../../components/ActionButtons';
 import Screenshot from '../../components/Screenshot';
 import {
-  ARCHITECTURE,
+  CAPABILITIES,
   DATA_USE,
-  DEMONSTRATES,
+  DOCUMENTATION_URL,
+  EVIDENCE,
   EXPLORE,
   GALLERY,
   HERO_SHOT,
   INCIDENT,
   LIVE_DEMO_URL,
+  PROBLEM,
   RESOLVEDESK,
   SCREENS,
-  SOURCE_CODE_URL,
 } from './resolvedesk';
-import dashboardShot from './screenshots/02-analyst-dashboard.png';
-import queueShot from './screenshots/03-ticket-queue.png';
-import ticketShot from './screenshots/04-ticket-detail-ehr-lis.png';
-import escalationShot from './screenshots/06-interface-escalation.png';
-import resolutionShot from './screenshots/07-resolution-validation.png';
+import dashboardShot from './screenshots/01-dashboard.png';
+import investigationShot from './screenshots/02-investigation.png';
+import pathShot from './screenshots/03-system-path.png';
+import recoveryShot from './screenshots/04-validation-and-recovery.png';
+import knowledgeShot from './screenshots/05-knowledge.png';
 
 const GALLERY_SRC: Record<(typeof GALLERY)[number]['key'], string> = {
   dashboard: dashboardShot,
-  queue: queueShot,
-  escalation: escalationShot,
-  resolution: resolutionShot,
+  path: pathShot,
+  recovery: recoveryShot,
+  knowledge: knowledgeShot,
 };
 
 /** Keeps incident numbers such as INC-1005 on one line (no break at the hyphen). */
@@ -55,7 +56,7 @@ function CheckList({ items, label }: { items: ReadonlyArray<string>; label?: str
   );
 }
 
-/** The hero: what ResolveDesk is, the two ways in, and the laboratory-result ticket. */
+/** The hero: what ResolveDesk is, the two ways in, and an investigation under way. */
 function Hero() {
   return (
     <section className="try-it" aria-labelledby="resolvedesk-title">
@@ -68,23 +69,24 @@ function Hero() {
         <p className="try-it__lede">{RESOLVEDESK.description}</p>
         <ActionButtons
           primary={{ label: RESOLVEDESK.primaryCta, href: LIVE_DEMO_URL }}
-          secondary={{ label: RESOLVEDESK.secondaryCta, href: SOURCE_CODE_URL }}
+          secondary={{ label: RESOLVEDESK.secondaryCta, href: DOCUMENTATION_URL }}
         />
-        <Screenshot src={ticketShot} width={HERO_SHOT.width} height={HERO_SHOT.height} alt={HERO_SHOT.alt} caption={HERO_SHOT.caption} />
+        <Screenshot src={investigationShot} width={HERO_SHOT.width} height={HERO_SHOT.height} alt={HERO_SHOT.alt} caption={HERO_SHOT.caption} />
       </div>
     </section>
   );
 }
 
-function Demonstrates() {
+/** A heading beside a list of short titled points. */
+function Points({ id, heading, items }: { id: string; heading: string; items: ReadonlyArray<{ title: string; text: string }> }) {
   return (
-    <section className="case-section" aria-labelledby="rd-demonstrates-title">
+    <section className="case-section" aria-labelledby={id}>
       <div className="container case-section__grid">
-        <h2 id="rd-demonstrates-title" className="case-section__title">
-          {DEMONSTRATES.heading}
+        <h2 id={id} className="case-section__title">
+          {heading}
         </h2>
         <ul role="list" className="decisions rd-points">
-          {DEMONSTRATES.items.map((item) => (
+          {items.map((item) => (
             <li key={item.title} className="decision">
               <h3 className="decision__title">{item.title}</h3>
               <p className="decision__line">{item.text}</p>
@@ -96,7 +98,7 @@ function Demonstrates() {
   );
 }
 
-/** The support lifecycle, each step shown with the INC-1001 scenario. */
+/** The support lifecycle, told through INC-1015. */
 function Incident() {
   return (
     <section className="case-section" aria-labelledby="rd-incident-title">
@@ -119,7 +121,6 @@ function Incident() {
                     {'required' in step && <> <span className="rd-step__tag">{step.required}</span></>}
                   </h3>
                   <p className="phase__text">{step.text}</p>
-                  <p className="rd-step__example">{withIncidentIds(step.example)}</p>
                 </div>
               </li>
             ))}
@@ -176,26 +177,30 @@ function DownArrow() {
   );
 }
 
-function Architecture() {
+function Evidence() {
   return (
-    <section className="case-section" aria-labelledby="rd-architecture-title">
+    <section className="case-section" aria-labelledby="rd-evidence-title">
       <div className="container case-section__grid">
-        <h2 id="rd-architecture-title" className="case-section__title">
-          {ARCHITECTURE.heading}
+        <h2 id="rd-evidence-title" className="case-section__title">
+          {EVIDENCE.heading}
         </h2>
         <div className="rd-arch">
-          <p className="about__lead">{ARCHITECTURE.lead}</p>
+          <p className="about__lead">{EVIDENCE.lead}</p>
           <ol className="rd-flow" aria-label="Architecture, from the browser to the database">
-            {ARCHITECTURE.layers.map((layer, i) => (
+            {EVIDENCE.layers.map((layer, i) => (
               <li key={layer} className="rd-flow__step">
                 {i > 0 && <DownArrow />}
                 <span className="rd-flow__node">{layer}</span>
               </li>
             ))}
           </ol>
-          <CheckList items={ARCHITECTURE.features} label="Server-side controls" />
-          <p className="rd-arch__testing">{ARCHITECTURE.testing}</p>
-          <p className="rd-tech">{ARCHITECTURE.tech}</p>
+          <CheckList items={EVIDENCE.features} label="Server-side controls" />
+          <h3 id="rd-results-title" className="about__subhead">
+            {EVIDENCE.resultsHeading}
+          </h3>
+          <CheckList items={EVIDENCE.results} label={EVIDENCE.resultsHeading} />
+          <p className="rd-arch__testing">{EVIDENCE.note}</p>
+          <p className="rd-tech">{EVIDENCE.tech}</p>
         </div>
       </div>
     </section>
@@ -235,7 +240,7 @@ function Explore() {
           </p>
           <ActionButtons
             primary={{ label: EXPLORE.primaryCta, href: LIVE_DEMO_URL }}
-            secondary={{ label: EXPLORE.secondaryCta, href: SOURCE_CODE_URL }}
+            secondary={{ label: EXPLORE.secondaryCta, href: DOCUMENTATION_URL }}
           />
         </div>
       </div>
@@ -244,18 +249,19 @@ function Explore() {
 }
 
 /**
- * The ResolveDesk by ProbeSyQ project page, in page order: hero, what it
- * demonstrates, the support lifecycle through one incident, screens,
- * architecture, responsible data use, and where to explore it.
+ * The ResolveDesk by ProbeSyQ project page, in page order: what it is, the
+ * problem, what it does, one incident from start to finish, screens, the
+ * architecture and evidence, its scope, and where to explore it.
  */
 export default function ResolveDeskCaseStudy() {
   return (
     <>
       <Hero />
-      <Demonstrates />
+      <Points id="rd-problem-title" heading={PROBLEM.heading} items={PROBLEM.items} />
+      <Points id="rd-capabilities-title" heading={CAPABILITIES.heading} items={CAPABILITIES.items} />
       <Incident />
       <Screens />
-      <Architecture />
+      <Evidence />
       <DataUse />
       <Explore />
     </>
