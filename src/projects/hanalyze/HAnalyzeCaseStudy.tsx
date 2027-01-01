@@ -6,7 +6,7 @@ import {
   ASK_URL,
   CLOSING,
   DEMONSTRATES,
-  DOCS_URL,
+  DOCUMENTATION_URL,
   GALLERY,
   HANALYZE,
   HERO_SHOT,
@@ -14,7 +14,7 @@ import {
   LIVE_DEMO_URL,
   QUALITY,
   SCREENS,
-  SOURCE_CODE_URL,
+  PIPELINE_URL,
   WORKSPACE_URL,
 } from './hanalyze';
 import askShot from './screenshots/ask.webp';
@@ -79,7 +79,7 @@ function Hero() {
         <p className="try-it__lede">{HANALYZE.description}</p>
         <ActionButtons
           primary={{ label: HANALYZE.primaryCta, href: LIVE_DEMO_URL }}
-          secondary={{ label: HANALYZE.secondaryCta, href: SOURCE_CODE_URL }}
+          secondary={{ label: HANALYZE.secondaryCta, href: DOCUMENTATION_URL }}
         />
         <Screenshot src={overviewShot} width={HERO_SHOT.width} height={HERO_SHOT.height} alt={HERO_SHOT.alt} caption={HERO_SHOT.caption} />
       </div>
@@ -254,11 +254,11 @@ function Closing() {
         </h2>
         <ActionButtons
           primary={{ label: CLOSING.primaryCta, href: LIVE_DEMO_URL }}
-          secondary={{ label: CLOSING.secondaryCta, href: SOURCE_CODE_URL }}
+          secondary={{ label: CLOSING.secondaryCta, href: DOCUMENTATION_URL }}
         />
         <p className="ha-docs">
-          <ExternalLink href={DOCS_URL} className="ha-text-link">
-            {CLOSING.docsCta}
+          <ExternalLink href={PIPELINE_URL} className="ha-text-link">
+            {CLOSING.pipelineCta}
           </ExternalLink>
         </p>
       </div>

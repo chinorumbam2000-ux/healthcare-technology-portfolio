@@ -6,7 +6,7 @@ const page = () => (document.body.textContent ?? '').replace(/\s+/g, ' ');
 
 const LIVE = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/';
 const ASK = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/#/ask';
-const SOURCE = 'https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq';
+const DOCUMENTATION = 'https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq';
 
 const NAV = [
   ['Capabilities', 'What H-Analyze Demonstrates'],
@@ -30,7 +30,7 @@ describe('H-Analyze by ProbeSyQ project page', () => {
     );
     expect(within(hero).getAllByRole('link').map((a) => [text(a), a.getAttribute('href')])).toEqual([
       ['Open H-Analyze (opens in a new tab)', LIVE],
-      ['View Source Code (opens in a new tab)', SOURCE],
+      ['View Technical Documentation (opens in a new tab)', DOCUMENTATION],
     ]);
     const img = within(hero).getByRole('img');
     expect(img.getAttribute('alt')).toMatch(/^The H-Analyze Executive Overview/);
@@ -135,13 +135,13 @@ describe('H-Analyze by ProbeSyQ project page', () => {
     expect(within(section).getAllByRole('img')).toHaveLength(1);
   });
 
-  it('closes with one call to action: Open H-Analyze, View GitHub and the documentation, without a recommended path', () => {
+  it('closes with one call to action: Open H-Analyze, the documentation and the open-data pipeline, without a recommended path', () => {
     const section = screen.getByRole('region', { name: 'Explore H-Analyze' });
     expect(section.querySelector('.rd-path')).toBeNull();
     expect(within(section).getAllByRole('link').map((a) => [text(a), a.getAttribute('href')])).toEqual([
       ['Open H-Analyze (opens in a new tab)', LIVE],
-      ['View GitHub (opens in a new tab)', SOURCE],
-      ['Read the technical documentation (opens in a new tab)', `${SOURCE}#documentation`],
+      ['View Technical Documentation (opens in a new tab)', DOCUMENTATION],
+      ['See how the published results are rebuilt from open data (opens in a new tab)', `${DOCUMENTATION}/tree/main/open-data-pipeline`],
     ]);
   });
 
@@ -150,6 +150,12 @@ describe('H-Analyze by ProbeSyQ project page', () => {
     expect(note.textContent).toContain('Local healthcare data workspace');
     expect(note.textContent).toContain('processed locally in the browser');
     expect(within(note).getByRole('link').getAttribute('href')).toBe('https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/#/workspace');
+  });
+
+  it('does not claim that the application source is public, or link into it', () => {
+    expect(page()).not.toMatch(/source code|view github/i);
+    const links = screen.getAllByRole('link').map((a) => a.getAttribute('href') ?? '').filter((href) => href.startsWith(DOCUMENTATION));
+    expect(new Set(links)).toEqual(new Set([DOCUMENTATION, `${DOCUMENTATION}/tree/main/open-data-pipeline`]));
   });
 
   it('opens every external link in a new tab, safely', () => {

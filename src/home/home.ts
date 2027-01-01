@@ -14,7 +14,7 @@ import {
   HANALYZE,
   HANALYZE_CARD,
   LIVE_DEMO_URL as HANALYZE_LIVE_URL,
-  SOURCE_CODE_URL as HANALYZE_SOURCE_URL,
+  DOCUMENTATION_URL as HANALYZE_DOCUMENTATION_URL,
 } from '../projects/hanalyze/hanalyze';
 import type { PageId } from '../site';
 
@@ -37,7 +37,7 @@ export const HOME = {
 
 export const PROJECTS_INTRO = {
   heading: 'Featured projects',
-  text: 'Three working projects, each with a live application. Signal and H-Analyze have public source code; ResolveDesk has public technical documentation, and its source is private. Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems carrying that data are supported when something goes wrong; H-Analyze shows how operational data becomes governed, trustworthy analytics.',
+  text: 'Three working projects, each with a live application. Signal has public source code; ResolveDesk and H-Analyze have public technical documentation, and their source is private. Signal shows how health data moves and what it reveals; ResolveDesk shows how the systems carrying that data are supported when something goes wrong; H-Analyze shows how operational data becomes governed, trustworthy analytics.',
 } as const;
 
 export type ProjectCardContent = {
@@ -94,7 +94,7 @@ export const PROJECT_CARDS: ReadonlyArray<ProjectCardContent> = [
     tagsHeading: 'Demonstrates',
     tags: HANALYZE_CARD.tags,
     primary: { label: HANALYZE.primaryCta, href: HANALYZE_LIVE_URL },
-    secondary: { label: HANALYZE.secondaryCta, href: HANALYZE_SOURCE_URL },
+    secondary: { label: HANALYZE.secondaryCta, href: HANALYZE_DOCUMENTATION_URL },
   },
 ];
 

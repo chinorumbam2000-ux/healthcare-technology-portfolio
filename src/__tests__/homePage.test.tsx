@@ -8,7 +8,7 @@ const SIGNAL_SOURCE = 'https://github.com/chinorumbam2000-ux/signal-by-probesyq'
 const RD_LIVE = 'https://chinorumbam2000-ux.github.io/resolvedesk-by-probesyq/';
 const RD_DOCUMENTATION = 'https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq';
 const HA_LIVE = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/';
-const HA_SOURCE = 'https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq';
+const HA_DOCUMENTATION = 'https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq';
 
 describe('Portfolio homepage', () => {
   beforeEach(() => {
@@ -58,7 +58,7 @@ describe('Portfolio homepage', () => {
     ]);
     expect(external(cards[2]).map((a) => [text(a), a.getAttribute('href')])).toEqual([
       ['Open H-Analyze (opens in a new tab)', HA_LIVE],
-      ['View Source Code (opens in a new tab)', HA_SOURCE],
+      ['View Technical Documentation (opens in a new tab)', HA_DOCUMENTATION],
     ]);
     // The title is the way to each project's own page.
     expect(within(cards[0]).getByRole('link', { name: 'Signal by ProbeSyQ' }).getAttribute('href')).toBe('./signal/');
@@ -115,9 +115,9 @@ describe('Portfolio homepage', () => {
     expect(intro.match(/analytics/gi)).toHaveLength(1);
   });
 
-  it('says which projects have public source code, and that ResolveDesk does not', () => {
+  it('says which projects have public source code, and which do not', () => {
     expect(text(screen.getByRole('region', { name: 'Featured projects' }))).toContain(
-      'Signal and H-Analyze have public source code; ResolveDesk has public technical documentation, and its source is private.',
+      'Signal has public source code; ResolveDesk and H-Analyze have public technical documentation, and their source is private.',
     );
   });
 

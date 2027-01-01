@@ -18,11 +18,11 @@ Links to the site's older single-page Signal anchors (such as `#pitch-title`) ar
 section of `/signal/`.
 
 Each application lives in its own repository. This site links to their live versions, to the source of
-[signal-by-probesyq](https://github.com/chinorumbam2000-ux/signal-by-probesyq) and
-[h-analyze-by-probesyq](https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq), and to the public documentation of
-[resolvedesk-by-probesyq](https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq), whose source is private. The
+[signal-by-probesyq](https://github.com/chinorumbam2000-ux/signal-by-probesyq), and to the public documentation of
+[resolvedesk-by-probesyq](https://github.com/chinorumbam2000-ux/resolvedesk-by-probesyq) and
+[h-analyze-by-probesyq](https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq), whose source is private. The
 ResolveDesk screenshots and `assurance-summary.json`, the source of the figures shown, are unedited copies of the files in
-that repository's `docs/` folder. The H-Analyze screenshots are WebP crops of the H-Analyze repository's `docs/screenshots/`, captured from
+that repository's `docs/` folder. The H-Analyze screenshots are WebP crops of the public H-Analyze repository's `docs/screenshots/`, captured from
 its live demo.
 
 ```text

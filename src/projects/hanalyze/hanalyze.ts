@@ -1,7 +1,7 @@
 /**
  * H-Analyze by ProbeSyQ: every link and line of copy its project page and
- * homepage card show, in one place. The copy follows the H-Analyze
- * repository's README and case study (docs/recruiter-case-study.md).
+ * homepage card show, in one place. The copy follows the public
+ * H-Analyze repository's README and case study (docs/case-study.md).
  * Test counts are deliberately absent: they change with every build, and the
  * live application's About & technical proof dialog shows the current ones.
  */
@@ -15,11 +15,14 @@ export const ASK_URL = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probes
 /** Analyze Your Data: the Healthcare Data Workspace, inside the live application. */
 export const WORKSPACE_URL = 'https://chinorumbam2000-ux.github.io/h-analyze-by-probesyq/#/workspace';
 
-/** The source repository (public). */
-export const SOURCE_CODE_URL = 'https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq';
+/**
+ * The public documentation, with the pipeline that rebuilds the published results from open data.
+ * The application's source is private: never link to it.
+ */
+export const DOCUMENTATION_URL = 'https://github.com/chinorumbam2000-ux/h-analyze-by-probesyq';
 
-/** The repository's documentation index (the README's Documentation section). */
-export const DOCS_URL = `${SOURCE_CODE_URL}#documentation`;
+/** The open-data pipeline, in that repository. */
+export const PIPELINE_URL = `${DOCUMENTATION_URL}/tree/main/open-data-pipeline`;
 
 export const HANALYZE = {
   eyebrow: 'Featured project',
@@ -28,7 +31,7 @@ export const HANALYZE = {
   description:
     'H-Analyze transforms real open healthcare data into tested analytical models, governed metrics, interactive BI and evidence-grounded analytics.',
   primaryCta: 'Open H-Analyze',
-  secondaryCta: 'View Source Code',
+  secondaryCta: 'View Technical Documentation',
 } as const;
 
 /** The homepage card: what it is, what it demonstrates, and its two actions. */
@@ -85,7 +88,7 @@ export const HOW_IT_WORKS = {
     { title: 'Ask H-Analyze', text: 'Plain-English questions, answered from the same governed results.' },
   ],
   testing:
-    'dbt tests, Python tests, frontend unit tests and browser tests at four screen sizes run in GitHub Actions on every change, and the site deploys only when they pass. The live application’s About & technical proof dialog shows the current counts.',
+    'dbt tests, Python tests, frontend unit tests and browser tests at four screen sizes run before every release, and a release is made only when they pass. The live application’s About & technical proof dialog shows the current counts.',
   tech: 'Python · SQL · dbt · DuckDB · React · TypeScript · ECharts · GitHub Actions',
   workspace: {
     title: 'Local healthcare data workspace',
@@ -169,8 +172,8 @@ export const ASK = {
 export const CLOSING = {
   heading: 'Explore H-Analyze',
   primaryCta: 'Open H-Analyze',
-  secondaryCta: 'View GitHub',
-  docsCta: 'Read the technical documentation',
+  secondaryCta: 'View Technical Documentation',
+  pipelineCta: 'See how the published results are rebuilt from open data',
 } as const;
 
 export const SECTION_NAV = [
